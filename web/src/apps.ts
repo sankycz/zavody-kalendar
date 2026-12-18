@@ -16,7 +16,12 @@ export interface AndroidRelease {
   certSha256: string;
 }
 
-export const ANDROID_RELEASE: AndroidRelease | null = null;
+export const ANDROID_RELEASE: AndroidRelease | null = {
+  version: "1.0",
+  sizeLabel: "24 MB",
+  url: "/download/zavody-aut.apk",
+  certSha256: "89:08:C5:25:C9:E3:AB:19:C2:2E:87:AE:C1:78:7E:A9:8B:F9:CF:4C:2B:8A:7D:98:8F:75:A5:9C:0B:2E:75:D2",
+};
 
 export const IOS_APP_STORE_URL: string | null = null;
 
