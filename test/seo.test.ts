@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { eventJsonLd, eventSeoHtml, homeSeoHtml, sitemapXml } from "../src/seo.ts";
+import { calendarSeoHtml, eventJsonLd, eventSeoHtml, landingSeoHtml, sitemapXml } from "../src/seo.ts";
 
 const html = readFileSync(join(import.meta.dirname, "../web/index.html"), "utf8");
 const ORIGIN = "https://www.zavody-aut.cz";
@@ -46,16 +46,29 @@ describe("search engines", () => {
     expect(eventJsonLd({ ...race, status: "cancelled" }, "u", ORIGIN).eventStatus).toBe("https://schema.org/EventCancelled");
   });
 
-  it("home page lists upcoming races", () => {
-    const out = homeSeoHtml(html, [race], ORIGIN);
-    expect(out).toContain(`<link rel="canonical" href="${ORIGIN}/" />`);
+  it("calendar lists upcoming races", () => {
+    const out = calendarSeoHtml(html, [race], ORIGIN);
+    expect(out).toContain(`<link rel="canonical" href="${ORIGIN}/kalendar" />`);
     expect(out).toContain(`<a href="/zavod/${race.id}">Rallye Miriquidi</a>`);
     expect(ldOf(out)).toMatchObject({ "@type": "WebSite", url: `${ORIGIN}/` });
+  });
+
+  it("landing page: what the app is and where to get it", () => {
+    const out = landingSeoHtml(html, ORIGIN, 142);
+    expect(out).toContain(`<link rel="canonical" href="${ORIGIN}/" />`);
+    expect(out).toContain('href="/kalendar"');
+    expect(out).toContain('href="/android"');
+    expect(out).toContain("142 nadcházejících závodů");
+    expect(ldOf(out)).toMatchObject({ "@type": "WebSite", url: `${ORIGIN}/` });
+    expect(out).toContain('"@type":"MobileApplication"');
+    expect(landingSeoHtml(html, ORIGIN, 0)).not.toContain("nadcházejících");
   });
 
   it("sitemap", () => {
     const xml = sitemapXml(ORIGIN, [{ id: race.id, updated_at: "2026-11-01T10:00:00.000Z" }]);
     expect(xml).toContain(`<loc>${ORIGIN}/zavod/${race.id}</loc><lastmod>2026-11-01</lastmod>`);
     expect(xml).toContain(`<loc>${ORIGIN}/</loc>`);
+    expect(xml).toContain(`<loc>${ORIGIN}/kalendar</loc>`);
+    expect(xml).toContain(`<loc>${ORIGIN}/android</loc>`);
   });
 });

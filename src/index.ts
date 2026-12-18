@@ -14,7 +14,8 @@ import { checkStages, DEFAULT_STAGE_LIMIT } from "./pipeline/stages.ts";
 import { mergeEvents } from "./pipeline/upsert.ts";
 import { canonicalUrl } from "./canonical.ts";
 import { eventPageHtml } from "./eventMeta.ts";
-import { eventSeoHtml, homeSeoHtml, sitemapXml, type SeoListEvent } from "./seo.ts";
+import { calendarSeoHtml, eventSeoHtml, landingSeoHtml, sitemapXml, type SeoListEvent } from "./seo.ts";
+import { CALENDAR_PATH, legacyListRedirect } from "./shared/routes.ts";
 
 export interface Env {
   DB: D1Database;
@@ -129,27 +130,43 @@ async function racePage(request: Request, env: Env, id: string): Promise<Respons
   }
 }
 
-/** Home page with the upcoming races in the HTML (for search engines); the plain app when anything fails. */
-async function homePage(request: Request, env: Env): Promise<Response> {
+/** The app's HTML with `seo` applied (for search engines); the plain app when anything fails. */
+async function seoPage(request: Request, env: Env, what: string, seo: (html: string, origin: string) => Promise<string>): Promise<Response> {
   const app = await env.ASSETS.fetch(request);
   if (!app.ok || !(app.headers.get("Content-Type") ?? "").includes("text/html")) return app;
   try {
-    const { results } = await env.DB.prepare(
-      `SELECT id, name, date_from, date_to, discipline, location_name, region, country, status
-         FROM events WHERE COALESCE(date_to, date_from) >= ? AND status != 'cancelled'
-        ORDER BY date_from, name LIMIT 100`,
-    )
-      .bind(todayInPrague())
-      .all<SeoListEvent>();
     const origin = `https://${env.CANONICAL_HOST || new URL(request.url).host}`;
     const headers = new Headers(app.headers);
     headers.delete("Content-Length");
     headers.delete("ETag");
-    return new Response(homeSeoHtml(await app.text(), results, origin), { status: app.status, headers });
+    return new Response(await seo(await app.text(), origin), { status: app.status, headers });
   } catch (err) {
-    console.error("home page seo", err);
+    console.error(`${what} seo`, err);
     return env.ASSETS.fetch(request);
   }
+}
+
+const UPCOMING = "COALESCE(date_to, date_from) >= ? AND status != 'cancelled'";
+
+/** Landing page: what the app is, how many races are coming, where to get it. */
+function landingPage(request: Request, env: Env): Promise<Response> {
+  return seoPage(request, env, "landing", async (html, origin) => {
+    const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM events WHERE ${UPCOMING}`).bind(todayInPrague()).first<{ n: number }>();
+    return landingSeoHtml(html, origin, row?.n ?? 0);
+  });
+}
+
+/** Calendar with the upcoming races in the HTML. */
+function calendarPage(request: Request, env: Env): Promise<Response> {
+  return seoPage(request, env, "calendar", async (html, origin) => {
+    const { results } = await env.DB.prepare(
+      `SELECT id, name, date_from, date_to, discipline, location_name, region, country, status
+         FROM events WHERE ${UPCOMING} ORDER BY date_from, name LIMIT 100`,
+    )
+      .bind(todayInPrague())
+      .all<SeoListEvent>();
+    return calendarSeoHtml(html, results, origin);
+  });
 }
 
 async function sitemap(request: Request, env: Env): Promise<Response> {
@@ -197,6 +214,9 @@ export default {
 
     const canonical = canonicalUrl(url, env.CANONICAL_HOST);
     if (canonical) return Response.redirect(canonical, 301);
+    // The calendar used to be "/?<filters>"; it is "/kalendar" now and "/" is the landing page.
+    const legacy = legacyListRedirect(url);
+    if (legacy) return Response.redirect(new URL(legacy, url).toString(), 301);
 
     // Admin endpoints, POST with "Authorization: Bearer <ADMIN_TOKEN>":
     //   /admin/run[?source=<id>][&force=1]   calendar ingest
@@ -262,13 +282,14 @@ export default {
     if (url.pathname.startsWith(DOWNLOAD_PREFIX)) return handleDownload(request, env.DOWNLOADS);
 
     if (url.pathname === "/sitemap.xml" && request.method === "GET") return sitemap(request, env);
-    if (url.pathname === "/" && request.method === "GET") return homePage(request, env);
+    if (url.pathname === "/" && request.method === "GET") return landingPage(request, env);
+    if (url.pathname === CALENDAR_PATH && request.method === "GET") return calendarPage(request, env);
 
     // A race page: the app with the race's name, date and place in the link preview.
     const page = /^\/zavod\/([0-9a-f]{32})(?:\/zive)?\/?$/.exec(url.pathname);
     if (page && request.method === "GET") return racePage(request, env, page[1]!);
 
-    // Pages ("/", "/zavod/…") come here only for the redirect; other files never reach the Worker.
+    // Pages ("/", "/kalendar", "/zavod/…") come here only for the redirect; other files never reach the Worker.
     if (!url.pathname.startsWith("/admin/")) return env.ASSETS.fetch(request);
     return new Response("Not Found", { status: 404 });
   },
