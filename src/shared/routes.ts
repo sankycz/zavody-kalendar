@@ -5,14 +5,16 @@ export const CALENDAR_PATH = "/kalendar";
 /** Query key that shows the landing even to someone who has seen it (logo, "O aplikaci"). */
 export const LANDING_FORCE = "uvod";
 
-const TRACKING = new Set(["fbclid", "gclid", "msclkid"]);
+/** Query keys of the calendar's filters (web/src/filters.ts reads exactly these). */
+export const LIST_QUERY_KEYS = ["discipline", "level", "region", "from", "to", "view", "sort", "q", "fav"] as const;
+const LIST_KEYS = new Set<string>(LIST_QUERY_KEYS);
 
-/** Old calendar links were "/?<filters>": any key that isn't the landing switch or link tracking. */
+/**
+ * Old calendar links were "/?<filters>": true when a filter key is present. Anything else
+ * (fbclid, utm_*, srsltid and whatever ad and social sites add next) is a visit to the landing.
+ */
 export function isLegacyListQuery(search: URLSearchParams): boolean {
-  for (const key of search.keys()) {
-    if (key === LANDING_FORCE || TRACKING.has(key) || key.startsWith("utm_")) continue;
-    return true;
-  }
+  for (const key of search.keys()) if (LIST_KEYS.has(key)) return true;
   return false;
 }
 
