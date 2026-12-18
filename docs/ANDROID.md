@@ -55,6 +55,8 @@ Build podepsaného APK, kontrola podpisu a nahrání do R2. Před každým vydá
 
 Google zavádí povinné ověření vývojáře i pro APK mimo Google Play (celosvětově od roku 2027). Balíček `cz.zavodyaut.app` se proto registruje v Google Play Console, ve stejném účtu jako Football Diary a Klidná faktura („Ing. Jakub Sankot“), s naším klíčem v Play App Signing (nahraný přes PEPK). APK z webu a verze z Play se pak navzájem aktualizují. Appka je v Play jen v interním testování (AAB z `./gradlew bundleRelease` se stejnými proměnnými jako release APK); veřejné vydání v Play by potřebovalo záznam v obchodu a formuláře v Obsahu aplikace. Do registrace Play Protect při instalaci varuje, že aplikaci nezná.
 
+**Stav 18. 12. 2026:** appka „Závody aut“ (`cz.zavodyaut.app`) založená v Play Console (ID aplikace 4973690233577327876), čeština, zdarma, automatická ochrana proti instalaci mimo Play vypnutá. Google při založení vygeneroval vlastní klíč (`5A:A9:…`), ten byl před prvním vydáním nahrazen naším přes PEPK; Play App Signing i klíč pro nahrávání mají otisk `89:08:C5:…:75:D2` (stejný jako APK na webu). Interní testování: vydání 10 (1.0), seznam testerů „Interní testeři“. Podklady (AAB, `pepk.jar`, šifrovací klíč Google, zašifrovaný klíč) jsou v `~/zavody-kalendar-keys/play/`. AAB má přes 10 MB, do Play Console ho nahrává člověk přetažením.
+
 ## Web a stahování
 
 Appka se zatím nedistribuuje přes Google Play: podepsané APK se stahuje z našeho webu. Všechno běží ve stejném Workeru jako web.
