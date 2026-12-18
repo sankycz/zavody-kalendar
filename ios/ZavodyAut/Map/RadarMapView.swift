@@ -40,6 +40,7 @@ struct RadarMapView: UIViewRepresentable {
         init(_ parent: RadarMapView) { self.parent = parent }
 
         func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
+            MapLabels.czech(style)
             apply(mapView)
         }
 
