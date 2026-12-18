@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EventsQuery, getEvent, handleApi, listEvents, listRegions, pragueHour, todayInPrague } from "../src/api.ts";
 import { processExtraction } from "../src/pipeline/run.ts";
+import { ANDROID_RELEASE } from "../web/src/apps.ts";
 import { upsertEvents } from "../src/pipeline/upsert.ts";
 import { createTestDb } from "./d1shim.ts";
 
@@ -157,5 +158,17 @@ describe("full-text search", () => {
     const res = await handleApi(new Request("https://x.cz/api/events?from=2026-01-01&q=P%C5%99erov"), d1);
     expect(((await res.json()) as { events: { name: string }[] }).events.map((e) => e.name)).toEqual(["Cross"]);
     expect((await handleApi(new Request(`https://x.cz/api/events?q=${"x".repeat(101)}`), d1)).status).toBe(400);
+  });
+});
+
+describe("GET /api/app/android", () => {
+  it("tells the Android app which version is on the website", async () => {
+    const { d1 } = createTestDb();
+    const res = await handleApi(new Request("https://x/api/app/android"), d1);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toContain("max-age=");
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(body).toEqual({ version: ANDROID_RELEASE!.version, version_code: ANDROID_RELEASE!.versionCode, page: "/android" });
+    expect(Number.isInteger(body.version_code)).toBe(true);
   });
 });

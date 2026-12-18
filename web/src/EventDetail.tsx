@@ -1,3 +1,4 @@
+import { CALENDAR_PATH } from "../../src/shared/routes.ts";
 import { Suspense, lazy, useEffect } from "react";
 import type { EventDetail as Detail, EventLink, LinkKind, StagesInfo } from "../../src/shared/types.ts";
 import { placeLabel, LEVEL_CLASS } from "./EventList.tsx";
@@ -281,13 +282,13 @@ export function EventDetailPage({ id }: { id: string }) {
 
   const back = (
     <a
-      href="/"
+      href={CALENDAR_PATH}
       data-native
       onClick={(ev) => {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
         ev.preventDefault();
         if (canGoBack()) history.back();
-        else navigate("/");
+        else navigate(CALENDAR_PATH);
       }}
       className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-muted hover:text-fg"
     >
@@ -303,7 +304,7 @@ export function EventDetailPage({ id }: { id: string }) {
         <div role="alert" className="glass mt-4 rounded-2xl p-4">
           <p className="font-semibold">{state.status === 404 ? "Závod nebyl nalezen." : "Závod se nepodařilo načíst."}</p>
           {state.status !== 404 && <p className="mt-1 text-sm text-muted">{state.message}</p>}
-          <button type="button" className={`${btnClass} mt-3`} onClick={() => navigate("/")}>
+          <button type="button" className={`${btnClass} mt-3`} onClick={() => navigate(CALENDAR_PATH)}>
             Na seznam závodů
           </button>
         </div>

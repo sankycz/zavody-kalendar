@@ -6,13 +6,14 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   // Web app (Vite build) served as static assets; /api and /admin go to the Worker,
-  // pages ("/", "/zavod/…") too, for the redirect to CANONICAL_HOST, and /.well-known/
-  // for the iOS app's Universal Links (src/appLinks.ts).
+  // pages ("/", "/kalendar", "/zavod/…") too, for the redirect to CANONICAL_HOST, /.well-known/
+  // for the iOS app's Universal Links and Android App Links (src/appLinks.ts) and
+  // /download/ for the Android APK from R2 (src/downloads.ts).
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/admin/*", "/", "/zavod/*", "/.well-known/*"]
+    "run_worker_first": ["/api/*", "/admin/*", "/", "/kalendar", "/zavod/*", "/.well-known/*", "/download/*", "/sitemap.xml"]
   },
   // Own domain (zone zavody-aut.cz on Cloudflare). The workers.dev address must stay on
   // (admin calls, old links): with routes set, wrangler would otherwise turn it off.
@@ -37,7 +38,10 @@
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CONTACT_EMAIL": "j.sankot@gmail.com",
     // Main address: pages on workers.dev and the bare domain redirect here (src/canonical.ts).
-    "CANONICAL_HOST": "www.zavody-aut.cz"
+    "CANONICAL_HOST": "www.zavody-aut.cz",
+    // SHA-256 fingerprint(s) of the Android app's signing certificate for App Links
+    // (/.well-known/assetlinks.json), comma-separated uppercase "AB:CD:…"; empty: served as [].
+    "ANDROID_CERT_SHA256": "89:08:C5:25:C9:E3:AB:19:C2:2E:87:AE:C1:78:7E:A9:8B:F9:CF:4C:2B:8A:7D:98:8F:75:A5:9C:0B:2E:75:D2"
   },
   // Secrets (wrangler secret put): ADMIN_TOKEN, ANTHROPIC_API_KEY when EXTRACTOR = "claude",
   // APIFY_TOKEN for Facebook sources (via = 'facebook' in the sources table).
@@ -49,5 +53,7 @@
       "database_id": "f7218d02-7f49-4b08-877f-49fecea6124f",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  // Android APK downloads (/download/<name>.apk, src/downloads.ts), see docs/ANDROID.md.
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "zavody-kalendar-downloads" }]
 }

@@ -3,7 +3,7 @@
   "short_name": "Závody aut",
   "description": "Kalendář automobilových závodů v Česku – rally, vrchy, autokros, slalom, okruhy.",
   "lang": "cs",
-  "start_url": "/",
+  "start_url": "/kalendar",
   "scope": "/",
   "display": "standalone",
   "background_color": "#06070b",

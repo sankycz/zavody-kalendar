@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventListItem, EventsResponse } from "../../src/shared/types.ts";
+import { CALENDAR_PATH, LANDING_FORCE } from "../../src/shared/routes.ts";
+import { AppBadges } from "./AppBadges.tsx";
 import { EventDetailPage } from "./EventDetail.tsx";
 import { EventList } from "./EventList.tsx";
 import { Dock } from "./Dock.tsx";
@@ -257,10 +259,10 @@ function ListPage({ filters }: { filters: Filters }) {
       {state.kind === "error" && (
         <div role="alert" className="glass mt-6 rounded-2xl p-4">
           <p className="font-semibold">Závody se nepodařilo načíst.</p>
-          {state.status === 503 && listHref(filters) !== "/" ? (
+          {state.status === 503 && listHref(filters) !== CALENDAR_PATH ? (
             <>
               <p className="mt-1 text-sm text-muted">Jste bez signálu a tento výběr v telefonu uložený není.</p>
-              <a href="/" className="mt-3 block text-sm font-semibold text-accent">
+              <a href={CALENDAR_PATH} className="mt-3 block text-sm font-semibold text-accent">
                 Zobrazit uložené nadcházející závody
               </a>
             </>
@@ -335,9 +337,20 @@ function Orbs() {
   );
 }
 
+const Landing = lazy(() => import("./landing/Landing.tsx"));
+
 export function App() {
   const loc = useLocation();
   const detail = /^\/zavod\/([0-9a-f]{32})(\/zive)?\/?$/.exec(loc.pathname);
+
+  // "/" is the landing page (main.tsx sends visitors who have seen it to the calendar).
+  if (loc.pathname === "/") {
+    return (
+      <Suspense fallback={<div className="min-h-dvh" />}>
+        <Landing />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-dvh">
@@ -345,7 +358,7 @@ export function App() {
       <Intro />
       <header data-app-header className="sticky top-0 z-30 px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="glass-strong mx-auto flex h-14 max-w-3xl items-center justify-between rounded-2xl pr-2 pl-4">
-          <a href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
+          <a href={`/?${LANDING_FORCE}`} className="flex items-center gap-2.5 font-bold tracking-tight">
             <img src={LOGO} alt="" className="h-8 w-8 rounded-xl shadow-md shadow-black/25" />
             Závody aut v ČR
           </a>
@@ -366,10 +379,21 @@ export function App() {
           <ListPage filters={parseFilters(loc.searchParams)} />
         )}
         <footer className="mt-10 text-center text-xs text-muted">
-          Designed by{" "}
-          <a href="https://jsvisuals.cz" target="_blank" rel="noopener" className="font-semibold hover:text-fg">
-            JS Visuals
-          </a>
+          <AppBadges />
+          <p className="mt-6">
+            Designed by{" "}
+            <a href="https://jsvisuals.cz" target="_blank" rel="noopener" className="font-semibold hover:text-fg">
+              JS Visuals
+            </a>
+            {" · "}
+            <a href={`/?${LANDING_FORCE}`} className="hover:text-fg">
+              O aplikaci
+            </a>
+            {" · "}
+            <a href="/soukromi.html" data-native className="hover:text-fg">
+              Soukromí
+            </a>
+          </p>
         </footer>
       </main>
     </div>

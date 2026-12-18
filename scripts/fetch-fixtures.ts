@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeHtml } from "../src/pipeline/decode.ts";
-import { htmlToText } from "../src/pipeline/htmlToText.ts";
+import { pageText } from "../src/pipeline/jsonToText.ts";
 import { PoliteClient } from "../src/pipeline/http.ts";
 
 const SOURCES = [
@@ -23,6 +23,8 @@ const SOURCES = [
   { id: "hillclimbers-2026", provider: "hillclimbers", kind: "html", url: "https://hillclimbers.eu/kalendar?year=2026&country=CZ" },
   { id: "autosport-2026", provider: "autosport", kind: "html", url: "http://www.autosport.cz/souteze/vsechny.php" },
   { id: "racingserie-2026", provider: "racingserie", kind: "html", url: "https://racingserie.com/" },
+  // Content API of the page (JSON, saved as .json), see migrations/0019.
+  { id: "semerad-2027", provider: "semerad", kind: "html", url: "https://www.semeradrally.cz/api/content" },
   // First page only (the source follows 7 pages of 15 events, see paging.ts).
   { id: "autoklub-podniky-2026", provider: "autoklub-podniky", kind: "html", url: "https://www.autoklub.cz/ostatni/kalendar-podniku/?id_sport=1212&termin_od=01.01.2026&termin_do=31.12.2026" },
   // The organizer's page of one race (scope 'event'), see migrations/0011.
@@ -36,13 +38,14 @@ const selected = SOURCES.filter((s) => !only || s.id === only || s.provider === 
 
 if (offline) {
   for (const s of selected.filter((s) => s.kind === "html")) {
-    const html = join(import.meta.dirname, "..", "fixtures", s.provider, `${s.id}.html`);
-    if (!existsSync(html)) {
-      console.error(`skip ${s.id}: ${html} not found`);
+    const base = join(import.meta.dirname, "..", "fixtures", s.provider, s.id);
+    const file = [`${base}.json`, `${base}.html`].find((f) => existsSync(f));
+    if (!file) {
+      console.error(`skip ${s.id}: ${base}.html not found`);
       continue;
     }
-    const text = htmlToText(decodeHtml(new Uint8Array(readFileSync(html)), null), s.url);
-    writeFileSync(html.replace(/\.html$/, ".txt"), text);
+    const text = pageText(decodeHtml(new Uint8Array(readFileSync(file)), null), null, s.url);
+    writeFileSync(`${base}.txt`, text);
     console.log(`ok   ${s.id} (${text.length} chars of text)`);
   }
   process.exit(0);
@@ -62,9 +65,11 @@ for (const s of selected) {
     const res = await http.get(s.url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const bytes = new Uint8Array(await res.arrayBuffer());
-    writeFileSync(join(dir, `${s.id}.${s.kind}`), bytes);
+    const type = res.headers.get("Content-Type");
+    const json = s.kind === "html" && /\bjson\b/i.test(type ?? "");
+    writeFileSync(join(dir, `${s.id}.${json ? "json" : s.kind}`), bytes);
     if (s.kind === "html") {
-      writeFileSync(join(dir, `${s.id}.txt`), htmlToText(decodeHtml(bytes, res.headers.get("Content-Type")), s.url));
+      writeFileSync(join(dir, `${s.id}.txt`), pageText(decodeHtml(bytes, type), type, s.url));
     }
     console.log(`ok   ${s.id} (${bytes.length} B)`);
   } catch (err) {

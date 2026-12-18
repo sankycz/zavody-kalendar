@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Závody aut pro Android</title>
+<meta name="description" content="Aplikace Závody aut pro Android: kalendář automobilových závodů v Česku s mapou, filtry, oblíbenými a řazením podle vzdálenosti. Zdarma ke stažení jako APK.">
+<link rel="canonical" href="https://www.zavody-aut.cz/android">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:#eef0f5;--fg:#111318;--muted:#5a5f6b;--card:#fff;--accent:#e11d2e;--line:rgb(15 23 42/.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#06070b;--fg:#eef0f5;--muted:#9aa0ad;--card:#12141b;--accent:#ff4757;--line:rgb(255 255 255/.1)}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.15rem;margin:24px 0 8px}
+section{background:var(--card);border-radius:18px;padding:4px 20px 16px;margin-top:16px}
+p,li{color:var(--fg)}
+li+li{margin-top:4px}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+.head{display:flex;align-items:center;gap:12px}
+.robot{width:44px;height:44px;flex:none;fill:#3ddc84}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:12px;background:#000;color:#fff;border:1px solid rgb(255 255 255/.2);text-decoration:none;font-weight:600;font-size:1.05rem}
+.btn svg{width:26px;height:26px;fill:#3ddc84}
+.btn:active{transform:scale(.97)}
+.soon{display:inline-block;padding:10px 16px;border-radius:12px;border:1px dashed var(--line);font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0}
+dt{color:var(--muted)}
+dd{margin:0}
+code{font:0.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="head">
+<!-- Material "android" glyph; the Android robot is reproduced from work created and shared by Google (CC BY 3.0). -->
+<svg class="robot" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+<h1>Závody aut pro Android</h1>
+</div>
+<p class="muted">Kalendář automobilových závodů v Česku jako aplikace pro telefony a tablety s Androidem. Stejná data jako na webu www.zavody-aut.cz. Zdarma, bez účtu a bez reklam. Aplikace pro iPhone, iPad a Mac je <a href="https://apps.apple.com/cz/app/z%C3%A1vody-aut/id6831540909?l=cs">v App Storu</a>.</p>
+
+<section id="stazeni">
+<h2>Stažení</h2>
+<!--
+  Two states, switched by the script below with a HEAD request to /download/zavody-aut.apk
+  (the Worker serves it from R2, docs/ANDROID.md): 200 = download button with the size,
+  anything else = "Připravujeme". No code change needed when the APK is uploaded.
+-->
+<div id="apk-soon">
+<p><span class="soon">Připravujeme, brzy ke stažení</span></p>
+<p class="muted">Do té doby můžete používat web <a href="/">www.zavody-aut.cz</a> a přidat si ho na plochu telefonu.</p>
+</div>
+<div id="apk-ready" hidden>
+<p><a class="btn" href="/download/zavody-aut.apk" download>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+Stáhnout APK<span id="apk-size"></span></a></p>
+<p class="muted">Stahujte přímo v telefonu. Aplikace zatím není na Google Play, instaluje se ze souboru (postup níže).</p>
+</div>
+<dl>
+<!-- RELEASE: fill in the version (versionName) at each release; the same value as ANDROID_RELEASE in web/src/apps.ts. Empty = line hidden. -->
+<dt data-release="version">Verze</dt><dd data-release="version" id="apk-version">1.1</dd>
+<dt>Systém</dt><dd>Android 8.0 a novější</dd>
+<dt>Cena</dt><dd>zdarma</dd>
+</dl>
+</section>
+
+<section id="funkce">
+<h2>Co aplikace umí</h2>
+<ul>
+<li><strong>Kalendář</strong> automobilových závodů v Česku: rally, rallysprint, závody do vrchu, autokros, autoslalom, okruhy, drift, regularity a historická vozidla, s termínem, místem a odkazem na pořadatele.</li>
+<li><strong>Filtry</strong> podle disciplíny, úrovně (MČR, pohár, regionální), kraje a termínu a hledání podle názvu.</li>
+<li><strong>Mapa</strong> se všemi závody a řazení „Nejblíž mně“.</li>
+<li><strong>Detail závodu</strong>: místo na mapě, dokumenty pořadatele pro diváky, navigace na místo, přidání do kalendáře, sdílení.</li>
+<li><strong>Oblíbené</strong> závody, uložené jen v telefonu.</li>
+<li><strong>Bez signálu</strong>: naposledy načtený kalendář zůstane v telefonu, takže ho otevřete i u trati bez připojení.</li>
+</ul>
+<p class="muted">Připravujeme: mapy a dokumenty pořadatele uložené pro offline, Živě ze závodu (počasí a dešťový radar) a widget „Další závod“ na plochu.</p>
+</section>
+
+<section id="instalace">
+<h2>Jak aplikaci nainstalovat</h2>
+<p>Aplikace se instaluje ze souboru APK staženého z tohoto webu, ne z Google Play. Android proto při první instalaci požádá o souhlas.</p>
+<ol>
+<li>V telefonu otevřete tuto stránku a klepněte na <strong>Stáhnout APK</strong>. Pokud se prohlížeč zeptá, zda soubor stáhnout, potvrďte to.</li>
+<li>Po stažení klepněte na soubor <code>zavody-aut.apk</code> v oznámení prohlížeče nebo ve složce <em>Stažené soubory</em>.</li>
+<li>Pokud Android napíše, že instalace z tohoto zdroje není povolená, klepněte na <strong>Nastavení</strong> a zapněte <strong>Povolit z tohoto zdroje</strong> pro svůj prohlížeč (např. Chrome). Pak se vraťte zpět.</li>
+<li>Klepněte na <strong>Instalovat</strong>.</li>
+<li>Google Play Protect může upozornit, že aplikace pochází od <strong>neznámého vývojáře</strong> nebo že ji dosud nekontroloval. Klepněte na <strong>Další podrobnosti</strong> a pak na <strong>Přesto nainstalovat</strong>. Přesné znění se liší podle verze Androidu.</li>
+<li>Hotovo. Povolení instalace pro prohlížeč můžete v nastavení zase vypnout.</li>
+</ol>
+<h2>Aktualizace</h2>
+<p>Novou verzi stáhněte z této stránky a nainstalujte stejným postupem přes tu stávající. Oblíbené, filtry a uložené závody zůstanou zachované, aplikaci není potřeba odinstalovat.</p>
+</section>
+
+<section id="overeni">
+<h2>Ověření souboru</h2>
+<p>Každá verze je podepsaná stejným certifikátem. Jeho otisk SHA-256 můžete porovnat s tím, který ukáže aplikace pro správu APK nebo příkaz <code>apksigner verify --print-certs zavody-aut.apk</code>:</p>
+<!-- RELEASE: fill in the signing certificate's SHA-256 (uppercase, colon-separated), the same value as ANDROID_CERT_SHA256 in wrangler.jsonc. Empty = "zveřejníme s první verzí". -->
+<p><code id="apk-sha256">89:08:C5:25:C9:E3:AB:19:C2:2E:87:AE:C1:78:7E:A9:8B:F9:CF:4C:2B:8A:7D:98:8F:75:A5:9C:0B:2E:75:D2</code></p>
+<p class="muted" id="apk-sha256-soon">Otisk zveřejníme s první verzí.</p>
+</section>
+
+<section id="iphone">
+<h2>iPhone a iPad</h2>
+<p>Aplikace Závody aut pro iPhone, iPad a Mac je zdarma <a href="https://apps.apple.com/cz/app/z%C3%A1vody-aut/id6831540909?l=cs">v App Storu</a>.</p>
+</section>
+
+<section id="soukromi">
+<h2>Soukromí</h2>
+<p>Aplikace nemá účty ani reklamy a nesbírá osobní údaje. Oblíbené, filtry, poloha a uložené závody zůstávají v telefonu. Podrobnosti v <a href="/soukromi.html">zásadách soukromí</a>.</p>
+</section>
+
+<p class="muted" style="margin-top:24px"><a href="/kalendar">← Zpět na kalendář</a></p>
+<p class="muted" style="font-size:.8rem">Robot Android je dílem Googlu, licence CC BY 3.0. Android je ochranná známka společnosti Google LLC.</p>
+</main>
+<script>
+(function () {
+  function show(id, on) { var el = document.getElementById(id); if (el) el.hidden = !on; }
+  // Release values typed into the HTML above: hide what isn't filled in yet.
+  var version = (document.getElementById("apk-version") || {}).textContent || "";
+  if (!version.trim()) document.querySelectorAll('[data-release="version"]').forEach(function (el) { el.hidden = true; });
+  var sha = (document.getElementById("apk-sha256") || {}).textContent || "";
+  show("apk-sha256", !!sha.trim());
+  show("apk-sha256-soon", !sha.trim());
+  // Download button only when the APK is there.
+  fetch("/download/zavody-aut.apk", { method: "HEAD", cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) return;
+      var bytes = Number(res.headers.get("Content-Length"));
+      if (bytes > 0) document.getElementById("apk-size").textContent = " · " + (bytes / 1e6).toFixed(1).replace(".", ",") + " MB";
+      show("apk-soon", false);
+      show("apk-ready", true);
+    })
+    .catch(function () { /* offline or blocked: stays "Připravujeme" */ });
+})();
+</script>
+</body>
+</html>
