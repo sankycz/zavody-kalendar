@@ -52,6 +52,7 @@
     - `uvod` present → null;
     - seen or standalone → `/kalendar` + (`?lastList` if non-empty);
     - else null.
+    - `/kalendar` with an empty search and a non-empty `lastList` → `/kalendar?lastList`. This restores the last filters, as `main.tsx` does today on `/`, and covers the PWA's new `start_url`.
     - Any other pathname → null.
 - Produces, in `web/src/prefs.ts`: `Prefs.landingSeen: boolean` (read defensively like the other fields, default `false`) and `export function markLandingSeen(): void`.
 - `listHref(f)` returns `/kalendar?…` or `/kalendar`.
@@ -77,6 +78,8 @@ it("landing once, then the calendar", () => {
   expect(entryRedirect("/", "?fbclid=1", fresh)).toBeNull();
   expect(entryRedirect("/", "?q=", fresh)).toBe("/kalendar?q=");
   expect(entryRedirect("/kalendar", "", fresh)).toBeNull();
+  expect(entryRedirect("/kalendar", "", { ...fresh, lastList: "view=map" })).toBe("/kalendar?view=map");
+  expect(entryRedirect("/kalendar", "?q=", { ...fresh, lastList: "view=map" })).toBeNull();
 });
 ```
 
