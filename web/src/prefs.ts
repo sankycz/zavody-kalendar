@@ -13,10 +13,12 @@ export interface Prefs {
   homeRegion: string | null;
   /** Query string of the last list filters (discipline, level, region, view, favourites). */
   lastList: string;
+  /** The landing page on "/" has been shown; "/" goes straight to the calendar from then on. */
+  landingSeen: boolean;
 }
 
 const KEY = "prefs-v1";
-const EMPTY: Prefs = { favorites: {}, homeRegion: null, lastList: "" };
+const EMPTY: Prefs = { favorites: {}, homeRegion: null, lastList: "", landingSeen: false };
 /** Favourites are forgotten this long after the race. */
 const KEEP_PAST_DAYS = 60;
 
@@ -28,6 +30,7 @@ function read(): Prefs {
           favorites: v.favorites && typeof v.favorites === "object" ? v.favorites : {},
           homeRegion: typeof v.homeRegion === "string" ? v.homeRegion : null,
           lastList: typeof v.lastList === "string" ? v.lastList : "",
+          landingSeen: v.landingSeen === true,
         }
       : EMPTY;
   } catch {
@@ -92,6 +95,10 @@ export function setHomeRegion(region: string | null): void {
 
 export function rememberList(query: string): void {
   if (query !== prefs.lastList) update({ lastList: query });
+}
+
+export function markLandingSeen(): void {
+  if (!prefs.landingSeen) update({ landingSeen: true });
 }
 
 /** Drop favourites of races long over (keeps the store small). */

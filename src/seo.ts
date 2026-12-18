@@ -1,6 +1,9 @@
 import type { EventDetail } from "./shared/types.ts";
 import { DISCIPLINE_LABEL, countryLabel } from "../web/src/labels.ts";
 import { eventMeta } from "./eventMeta.ts";
+import { IOS_APP_STORE_URL } from "../web/src/apps.ts";
+import { upcomingRaces } from "./shared/czech.ts";
+import { CALENDAR_PATH } from "./shared/routes.ts";
 
 // For search engines: canonical address, structured data (schema.org) and the race's text right in the
 // HTML of its page (Seznam and others don't run the app; React replaces it when the app starts),
@@ -78,8 +81,8 @@ export function eventSeoHtml(html: string, e: SeoEvent, pageUrl: string, origin:
   return inRoot(inHead(html, head), body);
 }
 
-/** Home page: canonical link, WebSite data and links to the upcoming races inside #root. */
-export function homeSeoHtml(html: string, events: SeoListEvent[], origin: string): string {
+/** Calendar (/kalendar): canonical link, WebSite data and links to the upcoming races inside #root. */
+export function calendarSeoHtml(html: string, events: SeoListEvent[], origin: string): string {
   const items = events
     .map((e) => `<li><a href="/zavod/${e.id}">${esc(e.name)}</a> – ${esc(eventMeta(e).description)}</li>`)
     .join("");
@@ -88,13 +91,42 @@ export function homeSeoHtml(html: string, events: SeoListEvent[], origin: string
     `<p>Rally, závody do vrchu, autokros, slalom, okruhy a drift v Česku a okolí. Termíny, místa na mapě a odkazy na pořadatele.</p>` +
     (items ? `<h2>Nejbližší závody</h2><ul>${items}</ul>` : "") +
     `</main>`;
-  const site = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${origin}/`, inLanguage: "cs" };
-  return inRoot(inHead(html, `<link rel="canonical" href="${origin}/" />\n    ${jsonLd(site)}`), body);
+  return inRoot(inHead(html, `<link rel="canonical" href="${origin}${CALENDAR_PATH}" />\n    ${jsonLd(website(origin))}`), body);
+}
+
+function website(origin: string): Record<string, unknown> {
+  return { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${origin}/`, inLanguage: "cs" };
+}
+
+/** Landing page (/): what the app is, the web calendar and the apps, for search engines and link previews. */
+export function landingSeoHtml(html: string, origin: string, upcoming: number): string {
+  const body =
+    `<main><h1>${SITE_NAME} – všechny závody aut v Česku na jednom místě</h1>` +
+    `<p>Rally, závody do vrchu, autokros, autoslalom, okruhy a drift: termíny, místa na mapě a odkazy na pořadatele.` +
+    (upcoming > 0 ? ` Teď v kalendáři: ${upcomingRaces(upcoming)}.` : "") +
+    `</p><ul>` +
+    `<li><a href="${CALENDAR_PATH}">Otevřít kalendář na webu</a></li>` +
+    `<li><a href="/android">Aplikace pro Android (APK)</a></li>` +
+    `<li><a href="${IOS_APP_STORE_URL}">Aplikace pro iPhone, iPad a Mac v App Storu</a></li>` +
+    `</ul><h2>Pro pořadatele</h2><p>Chybí tu váš závod nebo je špatně termín? <a href="https://jsvisuals.cz">Ozvěte se</a>.</p></main>`;
+  const app = {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: "Závody aut",
+    operatingSystem: "Android, iOS, iPadOS, macOS",
+    applicationCategory: "SportsApplication",
+    inLanguage: "cs",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "CZK" },
+    downloadUrl: `${origin}/android`,
+  };
+  return inRoot(inHead(html, `<link rel="canonical" href="${origin}/" />\n    ${jsonLd(website(origin))}\n    ${jsonLd(app)}`), body);
 }
 
 export function sitemapXml(origin: string, events: { id: string; updated_at: string }[]): string {
   const urls = [
-    `<url><loc>${origin}/</loc><changefreq>daily</changefreq></url>`,
+    `<url><loc>${origin}/</loc><changefreq>weekly</changefreq></url>`,
+    `<url><loc>${origin}${CALENDAR_PATH}</loc><changefreq>daily</changefreq></url>`,
+    `<url><loc>${origin}/android</loc><changefreq>monthly</changefreq></url>`,
     ...events.map((e) => `<url><loc>${origin}/zavod/${e.id}</loc><lastmod>${e.updated_at.slice(0, 10)}</lastmod></url>`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`;

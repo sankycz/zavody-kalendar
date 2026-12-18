@@ -15,7 +15,7 @@ describe("season switch", () => {
 
   it("keeps the near-me sort in the URL, not the position", () => {
     const href = listHref({ ...EMPTY_FILTERS, sort: "near", view: "map" });
-    expect(href).toBe("/?view=map&sort=near");
+    expect(href).toBe("/kalendar?view=map&sort=near");
     expect(parseFilters(new URL(`https://x.cz${href}`).searchParams)).toMatchObject({ sort: "near", view: "map" });
   });
 });
@@ -34,7 +34,7 @@ describe("search in the URL", () => {
   it("keeps an open empty bar on the page, sends only words to the API", () => {
     const open = parseFilters(new URLSearchParams("q="));
     expect(open.q).toBe("");
-    expect(listHref(open)).toBe("/?q=");
+    expect(listHref(open)).toBe("/kalendar?q=");
     expect(eventsApiUrl(open)).toBe("/api/events");
     expect(eventsApiUrl({ ...EMPTY_FILTERS, q: " Miriquidi " })).toBe("/api/events?q=Miriquidi");
     expect(parseFilters(new URLSearchParams("")).q).toBeNull();
@@ -55,7 +55,7 @@ describe("kept in the browser", () => {
   it("favourites are a page flag, not an API filter", () => {
     const f = parseFilters(new URLSearchParams("fav=1&discipline=rally"));
     expect(f.fav).toBe(true);
-    expect(listHref(f)).toBe("/?discipline=rally&fav=1");
+    expect(listHref(f)).toBe("/kalendar?discipline=rally&fav=1");
     expect(eventsApiUrl(f)).toBe("/api/events?discipline=rally");
     expect(activeFilterCount(f)).toBe(1);
   });
