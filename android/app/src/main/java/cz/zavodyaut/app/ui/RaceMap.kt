@@ -19,6 +19,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import cz.zavodyaut.app.model.RaceEvent
 import cz.zavodyaut.app.model.hex
+import cz.zavodyaut.app.model.showsPlaceName
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -29,6 +30,7 @@ import org.maplibre.android.maps.Style
 import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.FeatureCollection
@@ -139,6 +141,7 @@ fun RaceMap(
         val m = map ?: return@LaunchedEffect
         style = null
         m.setStyle(Style.Builder().fromUri(Basemap.style(dark))) { s ->
+            czechLabels(s)
             s.addSource(GeoJsonSource(SOURCE, features(events)))
             s.addLayer(
                 CircleLayer(SELECTED_LAYER, SOURCE).withProperties(
@@ -179,4 +182,14 @@ fun RaceMap(
     }
 
     AndroidView(factory = { view }, modifier = modifier)
+}
+
+/** Place names in Czech ("Praha", "Česko"), the local name where no Czech one exists. */
+private fun czechLabels(style: Style) {
+    val czech = Expression.coalesce(Expression.get("name:cs"), Expression.get("name:latin"), Expression.get("name"))
+    for (layer in style.layers) {
+        if (layer !is SymbolLayer) continue
+        if (!showsPlaceName(layer.textField.expression?.toString())) continue
+        layer.setProperties(PropertyFactory.textField(czech))
+    }
 }
