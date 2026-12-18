@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventListItem, EventsResponse } from "../../src/shared/types.ts";
+import { AppBadges } from "./AppBadges.tsx";
 import { EventDetailPage } from "./EventDetail.tsx";
 import { EventList } from "./EventList.tsx";
 import { Dock } from "./Dock.tsx";
@@ -366,10 +367,17 @@ export function App() {
           <ListPage filters={parseFilters(loc.searchParams)} />
         )}
         <footer className="mt-10 text-center text-xs text-muted">
-          Designed by{" "}
-          <a href="https://jsvisuals.cz" target="_blank" rel="noopener" className="font-semibold hover:text-fg">
-            JS Visuals
-          </a>
+          <AppBadges />
+          <p className="mt-6">
+            Designed by{" "}
+            <a href="https://jsvisuals.cz" target="_blank" rel="noopener" className="font-semibold hover:text-fg">
+              JS Visuals
+            </a>
+            {" · "}
+            <a href="/soukromi.html" data-native className="hover:text-fg">
+              Soukromí
+            </a>
+          </p>
         </footer>
       </main>
     </div>

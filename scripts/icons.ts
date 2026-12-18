@@ -5,11 +5,12 @@
 //   icon-192/512.png, icon-maskable-512.png (drawing inside the safe circle),
 //   og-image.png (1200×630, shared link to the app),
 //   and the iOS app icon ios/ZavodyAut/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
-//   (1024, square and opaque: iOS rounds the corners and rejects transparency).
+//   (1024, square and opaque: iOS rounds the corners and rejects transparency),
+//   and the Android app's adaptive icon foreground android/app/src/main/res/mipmap-*/ic_launcher_foreground.png.
 // Run after changing the logo: npm run icons. Needs Playwright with Chromium
 // (local or global install, e.g. npx playwright install chromium).
 import { execSync } from "node:child_process";
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { logoDataUrl, logoSvg } from "../web/src/logo.ts";
@@ -88,10 +89,21 @@ await png("icon-512.png", 512, logoSvg());
 await png("icon-maskable-512.png", 512, logoSvg({ scale: 0.64 }));
 await png("../../ios/ZavodyAut/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png", 1024, logoSvg());
 
+// Android app (android/): adaptive icon foreground, transparent, drawing inside the 66 of 108 dp safe circle;
+// the ink background is a colour in the icon's XML (mipmap-anydpi-v26/ic_launcher.xml).
+const ANDROID_RES = join(import.meta.dirname, "../android/app/src/main/res");
+for (const [density, size] of [["mdpi", 108], ["hdpi", 162], ["xhdpi", 216], ["xxhdpi", 324], ["xxxhdpi", 432]] as const) {
+  const svg = logoSvg({ scale: 0.5, background: false });
+  await page.setViewportSize({ width: size, height: size });
+  await page.setContent(`<body style="margin:0;background:transparent">${svg.replace("<svg ", `<svg width="${size}" height="${size}" `)}</body>`);
+  mkdirSync(join(ANDROID_RES, `mipmap-${density}`), { recursive: true });
+  writeFileSync(join(ANDROID_RES, `mipmap-${density}`, "ic_launcher_foreground.png"), await page.screenshot({ type: "png", omitBackground: true }));
+}
+
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.setContent(OG_HTML);
 await page.evaluate("document.fonts.ready");
 writeFileSync(join(OUT, "og-image.png"), await page.screenshot({ type: "png" }));
 
 await browser.close();
-console.log("icons written to web/public/ and ios/");
+console.log("icons written to web/public/, ios/ and android/");
