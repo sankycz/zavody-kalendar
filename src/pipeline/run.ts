@@ -5,7 +5,7 @@ import { extractEvents } from "./extract.ts";
 import { excerptWithoutDescription, facebookInput, facebookPoint, parseTargets, type ApifyEvents } from "./facebook.ts";
 import { geocode, type GeoResult } from "./geocode.ts";
 import { decodeHtml } from "./decode.ts";
-import { htmlToText } from "./htmlToText.ts";
+import { pageText } from "./jsonToText.ts";
 import type { JsonModel } from "./llm.ts";
 import { sha256Hex, type PoliteClient } from "./http.ts";
 import { normalizeEvent } from "./normalize.ts";
@@ -92,7 +92,7 @@ export async function runSource(deps: RunDeps, source: SourceRow, opts: { force?
       // (and pay for) a page whose only change is an ad, counter or nonce.
       if (source.kind === "html") {
         let html = decodeHtml(bytes, res.headers.get("Content-Type"));
-        const pages = [htmlToText(html, source.url)];
+        const pages = [pageText(html, res.headers.get("Content-Type"), source.url)];
         // A paginated listing: follow "next page" up to max_pages.
         const seen = new Set([source.url]);
         let pageUrl = source.url;
@@ -102,7 +102,7 @@ export async function runSource(deps: RunDeps, source: SourceRow, opts: { force?
           const r = await deps.http.get(next);
           if (!r.ok) throw new Error(`HTTP ${r.status} for ${next}`);
           html = decodeHtml(new Uint8Array(await r.arrayBuffer()), r.headers.get("Content-Type"));
-          pages.push(htmlToText(html, next));
+          pages.push(pageText(html, r.headers.get("Content-Type"), next));
           seen.add(next);
           pageUrl = next;
         }

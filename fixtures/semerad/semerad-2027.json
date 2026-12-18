@@ -1,0 +1,749 @@
+{
+ "content": {
+  "brand": {
+   "name": "Semerád Rally Team",
+   "logo": "/images/logo-semrad-2.svg",
+   "instagram": "https://www.instagram.com/semerad_rally/",
+   "tagline": "Motorsport je náš život.",
+   "footer": "Rodinný tým. Společná vášeň. Zážitky, které zůstanou.",
+   "credit": "Web vytvořil BOXART"
+  },
+  "nav": {
+   "services": "Co děláme",
+   "team": "Náš tým",
+   "racing": "Liqui Moly Racing Days",
+   "gallery": "Galerie",
+   "contact": "Kontakt",
+   "cta": "Chci to zažít"
+  },
+  "hero": {
+   "eyebrow": "SEMERÁD RALLY TEAM",
+   "title": "VÍC NEŽ JEN",
+   "accent": "ZÁVODĚNÍ.",
+   "description": "Za volantem. Na sedadle spolujezdce. V srdci týmu.\nZažij rally na vlastní kůži.",
+   "image": "/images/rally-webnode.jpg",
+   "imageAlt": "Závodní Ford Fiesta na rally trati",
+   "primary": "Vyber si svůj zážitek",
+   "secondary": "Poznej náš tým",
+   "caption": "VÁŠEŇ, KTERÁ SE NEDÁ PŘEDAT.\nTU MUSÍŠ ZAŽÍT.",
+   "scroll": "Objev svět motorsportu"
+  },
+  "intro": {
+   "eyebrow": "01 / VÍTEJ V NAŠEM SVĚTĚ",
+   "title": "ADRENALIN NA TRATI.\nSRDCEM JEDEN TÝM.",
+   "text": "Semerád Rally Tým  vznikl přirozeně – tak, jak vznikají věci, které mají smysl.\n\nJsme rodinný tým. Každý má své místo — od závodní tratě až po zázemí.\nVeronika drží administrativu (a občas i noty jako navigátor), Kateřina administrativu a sociální sítě,\nFranta je náš klíčový mechanik s více než 15 lety po boku Pepy a  Mirek se stará\no zážitky a  eventy.\n\nSemerád Rally není jen tým. Je to komunita lidí, přátel kteří milují auta a vše kolem nich\n\nA přesně to chceme sdílet s ostatními.",
+   "link": "Náš příběh"
+  },
+  "servicesIntro": {
+   "eyebrow": "02 / CO DĚLÁME",
+   "title": "TVŮJ VSTUP\nDO SVĚTA RALLY.",
+   "text": "Od prvního svezení po vlastní start.\nNajdi si svůj způsob, jak být u toho.",
+   "link": "Prohlédnout zážitky"
+  },
+  "services": [
+   {
+    "slug": "zazitkove-jizdy",
+    "number": "01",
+    "name": "Zážitkové jízdy",
+    "tag": "PRO KAŽDÉHO, KDO CHCE VÍC",
+    "summary": "Motor, helma a okamžik, na který nezapomeneš.",
+    "description": "Přibliž se skutečnému závodění. Připravíme techniku, předáme zkušenosti a celým zážitkem tě provedeme krok za krokem. Podobu jízdy a dostupné možnosti domluvíme přímo s tebou.",
+    "image": "/images/semerad-rally-9.jpg",
+    "imageAlt": "Příprava účastníka zážitkové jízdy",
+    "features": [
+     "Individuálně domluvený program",
+     "Závodní technika a týmové zázemí",
+     "Instruktáž a zkušenosti našeho týmu",
+     "Zážitek pro jednotlivce i skupiny"
+    ],
+    "cta": "Domluvit zážitkovou jízdu"
+   },
+   {
+    "slug": "teambuilding",
+    "number": "02",
+    "name": "Teambuilding",
+    "tag": "Z KOLEGŮ SE STÁVÁ TÝM",
+    "summary": "Vyměňte zasedačku za závodní atmosféru.",
+    "description": "Připravíme pro vaši firmu den plný adrenalinu. Firemní závod, škola smyku, workshop závodního řízení nebo soutěže zručnosti. Program sestavíme podle vašich představ a zajistíme zázemí i catering.",
+    "image": "/images/semerad-rally-7.jpg",
+    "imageAlt": "Společný briefing účastníků motorsportové akce",
+    "features": [
+     "Program na míru vaší firmě",
+     "Závodění, škola smyku a workshopy",
+     "Kompletní organizační servis",
+     "Zázemí a catering"
+    ],
+    "cta": "Naplánovat firemní akci"
+   },
+   {
+    "slug": "racing-day",
+    "number": "03",
+    "name": "Liqui Moly Racing Days",
+    "tag": "PŘIJEĎ SI PRO SVŮJ ZÁŽITEK",
+    "summary": "Férové závodění. Skvělá parta. Čistá radost.",
+    "description": "Liqui Moly Racing Days vychází ze zkušeností Pepy Semeráda a z jednoduché myšlenky: pořádat závody, na které sami rádi jezdíme. Místo pro začátečníky i zkušené jezdce. Přijeď závodit nebo si užít atmosféru kolem trati.",
+    "image": "/images/semerad-rally-1.jpg",
+    "imageAlt": "Závodní vozy připravené na Liqui Moly Racing Days",
+    "features": [
+     "Pro začátečníky i zkušené jezdce",
+     "Přátelská atmosféra a komunita",
+     "Organizace zkušeným týmem",
+     "Aktuální termín na dotaz"
+    ],
+    "cta": "Zjistit další Liqui Moly Racing Days"
+   },
+   {
+    "slug": "servis",
+    "number": "04",
+    "name": "Servis a pronájem sportovních vozů",
+    "tag": "TECHNIKA, NA KTEROU SE SPOLEHNEŠ",
+    "summary": "O tvoje auto se postaráme, jako by bylo naše.",
+    "description": "Závodní vůz potřebuje systematickou péči. Zajišťujeme servisní zázemí od běžné údržby po kompletní přípravu na závody. Probereme s tebou stav techniky, potřebné úpravy i možnosti pronájmu sportovního vozu.",
+    "image": "/images/semerad-rally-3.jpg",
+    "imageAlt": "Závodní technika Semerád Rally Team",
+    "features": [
+     "Běžná údržba a kontrola techniky",
+     "Příprava závodního vozu",
+     "Servisní zázemí pro motorsport",
+     "Pronájem sportovních vozů"
+    ],
+    "cta": "Domluvit servis nebo pronájem"
+   }
+  ],
+  "racing": {
+   "eyebrow": "SEMERÁD RALLY TEAM / POTKÁME SE NA TRATI",
+   "title": "LIQUI MOLY\nRACING DAYS",
+   "description": "Série sedmi závodů  pro začátečníky bez závodní licence i pro pokročilé jezdce na uzavřeném okruhu v Driving Camp Kooperativa Sosonová u České Lípy, \n\nVyhlášení 3 celosezónních nejlepších jezdců a ve spolupráci s Motosalon Klokočka předání hodnotných cen, po posledním závodě 10.4.2026. \n1. místo - skůtr Honda Vision\n2. a 3. místo - horské kolo\n\nKategorie povolených vozů: \nTřída 1 - do 1400 cm3 2WD s OTP (road)\nTřída 2 - do 1400 cm3 2WD bez OTP (race)\nTřída 3 - přes 1400 cm3 do 1600 cm3 2WD s OTP (road)\nTřída 4 - přes 1400 cm3 do 1600 cm3 2WD bez OTP (race)\nTřída 5 - přes 1600 cm3 do 2000 cm3 2WD s OTP (road)\nTřída 6 - přes 1600 cm3 do 2000 cm3 2WD bez OTP (race)\nTřída 7 - přes 2000 cm3 2WD s OTP (road)\nTřída 8 - přes 2000 cm3 2WD bez OTP (race)\nTřída 9 - vozy 4WD + speciály s OTP (road)\nTřída 10 - vozy 4WD + speciály bez OTP (race)",
+   "status": "PŘIHLÁŠKY NA ZÁVODY 16.1.2027",
+   "note": "Aktuální termín 16.1.2027\nDriving Kemp Kooperativa Sosnová - u České Lípy",
+   "image": "/images/semerad-rally-1.jpg",
+   "imageAlt": "Seřazené závodní vozy na startu",
+   "cta": "Chci informace o Liqui Moly Racing Days",
+   "email": "(e-mail odstraněn)",
+   "links": []
+  },
+  "gallery": {
+   "eyebrow": "04 / NAPLNO A ZBLÍZKA",
+   "title": "TOHLE SE\nNEDÁ VYPRÁVĚT.",
+   "text": "Momentky z tratě, ze zákulisí a ze společných zážitků.",
+   "cta": "Celá galerie",
+   "items": [
+    {
+     "image": "/images/semerad-rally-3.jpg",
+     "alt": "Závodní BMW na trati",
+     "category": "Na trati"
+    },
+    {
+     "image": "/images/semerad-rally-9.jpg",
+     "alt": "Příprava helmy před zážitkovou jízdou",
+     "category": "Zážitky"
+    },
+    {
+     "image": "/images/semerad-rally-1.jpg",
+     "alt": "Startovní pole Liqui Moly Racing Days",
+     "category": "Na trati"
+    },
+    {
+     "image": "/images/semerad-rally-7.jpg",
+     "alt": "Společný briefing před akcí",
+     "category": "Tým"
+    },
+    {
+     "image": "/images/semerad-rally-8.jpg",
+     "alt": "Účastník zážitkové jízdy ve voze",
+     "category": "Zážitky"
+    },
+    {
+     "image": "/images/semerad-rally-5.jpg",
+     "alt": "Poháry na motorsportové akci",
+     "category": "Tým"
+    }
+   ]
+  },
+  "ui": {
+   "details": "Zjistit víc",
+   "back": "Zpět na úvod",
+   "included": "Co tě čeká",
+   "contact": "Pojďme to domluvit",
+   "contactText": "Napiš nám svou představu. Společně vybereme program, termín a vhodnou podobu zážitku.",
+   "all": "Vše",
+   "close": "Zavřít",
+   "instagram": "Sleduj nás na Instagramu Semerad_rally",
+   "admin": "Administrace",
+   "mail": "Napsat e-mail",
+   "phone": "Zavolat",
+   "gallery": "Otevřít fotografii"
+  },
+  "racingHub": {
+   "newsLabel": "Aktuality",
+   "resultsLabel": "Výsledky",
+   "albumsLabel": "Galerie závodů",
+   "registrationLabel": "Přihláška na závody",
+   "newsTitle": "CO SE DĚJE\nNA TRATI.",
+   "newsText": "Aktuální informace ze závodů a ze zákulisí Liqui Moly Racing Days.",
+   "newsEmpty": "Novinky ze závodů zde brzy přidáme.",
+   "resultsTitle": "KAŽDÝ ZÁVOD.\nKAŽDÝ VÝSLEDEK.",
+   "resultsText": "Výsledkové listiny přehledně podle jednotlivých termínů.",
+   "resultsEmpty": "Po zveřejnění zde najdeš výsledky jednotlivých závodů.",
+   "albumsTitle": "ZPÁTKY\nNA TRAŤ.",
+   "albumsText": "Fotografie a momenty z každého závodního dne.",
+   "albumsEmpty": "Fotogalerie jednotlivých závodů zde brzy přidáme.",
+   "registrationTitle": "POSTAV SE\nNA START.",
+   "registrationText": "Přihlášku na další termín 16.1.2027.  Před odesláním si prosím přečti pravidla a všechna prohlášení ve formuláři.",
+   "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeiAuwkxAsaeQkH9-fTfJIphMVBRKu5kKu6tNKJIAjL7zMlvg/viewform",
+   "formOpen": "Otevřít přihlášku v samostatném okně",
+   "formHelp": "Pokud se přihláška nezobrazuje, otevři ji v samostatném okně.",
+   "download": "Otevřít výsledky",
+   "openAlbum": "Prohlédnout fotografie",
+   "backToAlbums": "Zpět na galerie závodů",
+   "photosLabel": "Fotografií",
+   "allDates": "25.10.2026",
+   "filterLabel": "Termín závodu",
+   "noPhotos": "Fotografie z tohoto závodu připravujeme.",
+   "overviewLabel": "Liqui Moly Racing Days",
+   "overviewTitle": "Liqui Moly Racing Days",
+   "attachmentLabel": "Stáhnout PDF",
+   "linkLabel": "Otevřít odkaz"
+  },
+  "racingNews": [
+   {
+    "title": "Mapa trati 16.1.2027",
+    "date": "",
+    "text": "",
+    "image": "/api/media/f5524976-6906-4c0a-ade7-9cda45865f98.jpg",
+    "imageAlt": "",
+    "files": [
+     {
+      "title": "",
+      "fileUrl": ""
+     }
+    ],
+    "links": [
+     {
+      "title": "",
+      "url": ""
+     }
+    ]
+   },
+   {
+    "title": "HARMONOGRAM 5.12.2026",
+    "date": "",
+    "text": "Časový harmonogram na sobotu 14.11.2026",
+    "image": "/api/media/2afe9ced-554d-477d-84cf-6e95b0e90f44.jpg",
+    "imageAlt": "",
+    "files": [],
+    "links": []
+   },
+   {
+    "title": "5.12.2026 Seznam přihlášených jezdců",
+    "date": "",
+    "text": "Průběžný seznam přihlášených jezdců v odkazu -(odkaz odstraněn)",
+    "image": "",
+    "imageAlt": "",
+    "files": [],
+    "links": []
+   },
+   {
+    "title": "Mapa trati 5.12.2026",
+    "date": "",
+    "text": "",
+    "image": "/api/media/57ba2e4b-eb88-4623-ae5f-b9a53c682bcd.jpg",
+    "imageAlt": "",
+    "files": [],
+    "links": []
+   },
+   {
+    "title": "PŘIHLÁŠKA NA 5.12.2026",
+    "date": "",
+    "text": "Přihláška na další termín závodu Liqui Moly Racing Days je otevřena! \n\nNeváhej a přihlas se co nejdříve, ať tě nikdo nepředjede ještě před startem.\n\n Najdeš ji v záložce Přihláška nebo na https://forms.gle/ogBjb6286LvVNXdt9\n",
+    "image": "/api/media/7eb1bd1e-c52e-4c27-8090-fa7c2e0685fa.jpg",
+    "imageAlt": "",
+    "files": [],
+    "links": []
+   },
+   {
+    "title": "Mapa trati 14.11.2026",
+    "date": "",
+    "text": "Každý termín nová mapa. Nastuduj si ji, ať tě nic nepřekvapí. ",
+    "image": "/api/media/228cae50-2ffa-492e-83a0-0386a3c02adb.jpg",
+    "imageAlt": "",
+    "files": [],
+    "links": []
+   }
+  ],
+  "racingResults": [
+   {
+    "title": "25.10.2026",
+    "date": "",
+    "description": "Výsledky z termínu 25.10.2026",
+    "files": [
+     {
+      "title": "Třída 1",
+      "fileUrl": "/api/media/5b22ee75-1395-4c3f-9328-aac59bd0e93e.pdf"
+     },
+     {
+      "title": "Třída 2",
+      "fileUrl": "/api/media/d30367f4-e925-4dae-bdad-e5863ad84b29.pdf"
+     },
+     {
+      "title": "Třída 3",
+      "fileUrl": "/api/media/d00db65d-4965-45ff-aeb6-12e2a0393495.pdf"
+     },
+     {
+      "title": "Třída 4",
+      "fileUrl": "/api/media/cc3cd942-c66a-4c78-b4b6-0ec91aafb0e5.pdf"
+     },
+     {
+      "title": "Třída 5",
+      "fileUrl": "/api/media/a134a71e-9687-4b9a-aa70-eb3071825786.pdf"
+     },
+     {
+      "title": "Třída 6",
+      "fileUrl": "/api/media/b9aebdaa-6dbe-49e2-ab58-b8599227ceea.pdf"
+     },
+     {
+      "title": "Třída 7",
+      "fileUrl": "/api/media/80515b78-99a3-4e84-bd88-04d2dcce18f9.pdf"
+     },
+     {
+      "title": "Třída 8",
+      "fileUrl": "/api/media/4c00a1d8-1cf1-4b1c-b507-932a5998d5eb.pdf"
+     },
+     {
+      "title": "Třída 9",
+      "fileUrl": "/api/media/ee2aa8a5-b038-4cc4-9838-3be97e6181e9.pdf"
+     },
+     {
+      "title": "Třída 10",
+      "fileUrl": "/api/media/534b649b-d9ae-465b-90e0-4341abd27cb4.pdf"
+     }
+    ]
+   },
+   {
+    "title": "Výsledky závodu 14.11.2026",
+    "date": "",
+    "description": "",
+    "files": [
+     {
+      "title": "Celkové výsledky",
+      "fileUrl": "/api/media/cb7921e0-00bb-449a-afa5-53566d74c280.pdf"
+     },
+     {
+      "title": "Junioři",
+      "fileUrl": "/api/media/f2b6508e-d76f-4106-b547-71a301ab3a38.pdf"
+     },
+     {
+      "title": "Ford Fiesta Cup",
+      "fileUrl": "/api/media/0a9b2a37-8eef-440a-861a-a5cb48c5add1.pdf"
+     },
+     {
+      "title": "Ženy",
+      "fileUrl": "/api/media/9dfe9142-d51d-4880-9220-14903d50036a.pdf"
+     },
+     {
+      "title": "Třída 1",
+      "fileUrl": "/api/media/e87e57f7-9a82-4b34-86d4-238c9126b58c.pdf"
+     },
+     {
+      "title": "Třída 2",
+      "fileUrl": "/api/media/92124608-0f84-4b9b-a85e-78d245a9be51.pdf"
+     },
+     {
+      "title": "Třída 3",
+      "fileUrl": "/api/media/b38d3855-5fe0-4e9a-96ee-517e7512a265.pdf"
+     },
+     {
+      "title": "Třída 4",
+      "fileUrl": "/api/media/8a2342a0-1d13-4a1f-9257-8dbd51c28783.pdf"
+     },
+     {
+      "title": "Třída 5",
+      "fileUrl": "/api/media/c601f560-7864-49b2-b19e-ad473a1fb81b.pdf"
+     },
+     {
+      "title": "Třída 6",
+      "fileUrl": "/api/media/c728f2be-57be-4541-9ba0-387bc1b6ed94.pdf"
+     },
+     {
+      "title": "Třída 7",
+      "fileUrl": "/api/media/6bf65de3-3e8f-4cb8-9aad-25524bfb9089.pdf"
+     },
+     {
+      "title": "Třída 8",
+      "fileUrl": "/api/media/a4743478-150a-4a1f-a24c-17b6b3acdfcd.pdf"
+     },
+     {
+      "title": "Třída 9",
+      "fileUrl": "/api/media/3469c896-b6f0-4915-a525-194bcec58e86.pdf"
+     },
+     {
+      "title": "Třída 10",
+      "fileUrl": "/api/media/ac5b0331-c404-43bd-9ad8-f4b8aece13cd.pdf"
+     }
+    ]
+   },
+   {
+    "title": "5.12.2026",
+    "date": "",
+    "description": "Výsledky ze třetího závodu Liqui Moly Racing Days",
+    "files": [
+     {
+      "title": "Celkové pořadí",
+      "fileUrl": "/api/media/6e8aa72a-f420-4f65-beb8-22d84e7f378e.pdf"
+     },
+     {
+      "title": "Junioři",
+      "fileUrl": "/api/media/41fbf19a-5ea6-4b46-93c0-96eb594fe55a.pdf"
+     },
+     {
+      "title": "Ženy",
+      "fileUrl": "/api/media/21d2e3db-673b-4210-b1a4-1cca7ff5e4b8.pdf"
+     },
+     {
+      "title": "Ford Fiesta Cup",
+      "fileUrl": "/api/media/d9c253e2-268b-489e-abd3-ff0ab91dbe6e.pdf"
+     },
+     {
+      "title": "Třída 1",
+      "fileUrl": "/api/media/51fccffa-1714-4add-99a3-a738a8978c7e.pdf"
+     },
+     {
+      "title": "Třída 2",
+      "fileUrl": "/api/media/38e8f0b6-bc30-4d63-a684-c76a37ceb9d4.pdf"
+     },
+     {
+      "title": "Třída 3",
+      "fileUrl": "/api/media/a69a87ca-522a-4551-94d1-cd466fdd9a7b.pdf"
+     },
+     {
+      "title": "Třída 4",
+      "fileUrl": "/api/media/c2806e6f-0317-40b7-b3cc-2c871394ba6a.pdf"
+     },
+     {
+      "title": "Třída 6",
+      "fileUrl": "/api/media/61684693-8093-47c3-8b84-9dc82c8a030e.pdf"
+     },
+     {
+      "title": "Třída 7",
+      "fileUrl": "/api/media/aa036d59-e435-45c4-8472-5a684102986b.pdf"
+     },
+     {
+      "title": "Třída 8",
+      "fileUrl": "/api/media/495ec1fb-ad09-410e-9db2-c75f4cef09a0.pdf"
+     },
+     {
+      "title": "Třída 9",
+      "fileUrl": "/api/media/31e42be4-3eb9-419f-b6ad-8b47cbc8aa67.pdf"
+     },
+     {
+      "title": "Třída 10",
+      "fileUrl": "/api/media/156804d2-212e-43be-aa76-e3fc19bc1ffd.pdf"
+     }
+    ]
+   }
+  ],
+  "racingAlbums": [
+   {
+    "title": "25.10.2026",
+    "date": "",
+    "description": "Galerie Pavel Vokoun 25.10.2026",
+    "photos": [
+     {
+      "image": "",
+      "alt": ""
+     },
+     {
+      "image": "/api/media/291fc93d-407f-40a4-a8f0-abc8f49dc21b.jpg",
+      "alt": "1 (1)"
+     },
+     {
+      "image": "/api/media/4054bc28-6bd0-45b6-a932-b4b795b9c89a.jpg",
+      "alt": "1 (3)"
+     },
+     {
+      "image": "/api/media/ddf03174-522e-493d-9add-3eeac84df513.jpg",
+      "alt": "1 (8)"
+     },
+     {
+      "image": "/api/media/25970c1d-c3f3-4596-ad37-4b7f7efbc2d7.jpg",
+      "alt": "1 (11)"
+     },
+     {
+      "image": "/api/media/23cf7f3a-00a9-4eb8-ae22-6f6b34d46ba1.jpg",
+      "alt": "1 (12)"
+     },
+     {
+      "image": "/api/media/51501bcc-40bf-42fe-a228-a3cce91d13b0.jpg",
+      "alt": "1 (15)"
+     },
+     {
+      "image": "/api/media/02813848-94a9-473f-811a-46289db32e5d.jpg",
+      "alt": "1 (18)"
+     },
+     {
+      "image": "/api/media/38870141-c400-4457-be08-a64671979df8.jpg",
+      "alt": "1 (20)"
+     },
+     {
+      "image": "/api/media/bb485806-bcc9-4867-9ddd-96565da333a5.jpg",
+      "alt": "1 (21)"
+     },
+     {
+      "image": "/api/media/5a59c3f3-2c16-4a86-b5ba-36658e8e83bd.jpg",
+      "alt": "2 (4)"
+     },
+     {
+      "image": "/api/media/0a847f3c-0980-4ae4-b7ed-d7c43c5ac1ab.jpg",
+      "alt": "2 (8)"
+     },
+     {
+      "image": "/api/media/147eb3a6-c2bf-40f7-b301-2ec2c98cd0d0.jpg",
+      "alt": "2 (9)"
+     },
+     {
+      "image": "/api/media/4c95f874-4055-4f13-bdf8-074d4b20d953.jpg",
+      "alt": "2 (10)"
+     },
+     {
+      "image": "/api/media/275098e3-9cc8-438e-a196-2e2258ea9653.jpg",
+      "alt": "2 (12)"
+     },
+     {
+      "image": "/api/media/a1854d04-1992-4aa1-9cc8-3d17caeec9be.jpg",
+      "alt": "2 (13)"
+     },
+     {
+      "image": "/api/media/bb48ffa6-efac-4266-ab44-96a7afef62e7.jpg",
+      "alt": "3 (2)"
+     },
+     {
+      "image": "/api/media/4d7ee06b-a2e3-4536-9d39-a028aa745a0e.jpg",
+      "alt": "4 (14)"
+     },
+     {
+      "image": "/api/media/b178245c-f641-436d-8bbd-ec17dc557f2c.jpg",
+      "alt": "5 (2)"
+     },
+     {
+      "image": "/api/media/8edc76f6-3044-40f2-aed0-e8a8f921ab1b.jpg",
+      "alt": "6 (8)"
+     },
+     {
+      "image": "/api/media/ccd0b21f-bbce-4c1e-8668-a0518d99290f.jpg",
+      "alt": "7 (1)"
+     },
+     {
+      "image": "/api/media/76d90498-3bfb-468a-b034-4459e700b242.jpg",
+      "alt": "8 (2)"
+     },
+     {
+      "image": "/api/media/da714db4-c6ee-4d0f-8a75-ea42f9646146.jpg",
+      "alt": "10 (4)"
+     },
+     {
+      "image": "/api/media/6244d499-4f72-494b-a295-1f5eec559eaf.jpg",
+      "alt": "11 (1)"
+     },
+     {
+      "image": "/api/media/f23ffc5f-b94c-4b8b-8071-954279f8c3ce.jpg",
+      "alt": "12 (7)"
+     },
+     {
+      "image": "/api/media/8b8a2084-0511-40d7-be95-7fa13e4b16f5.jpg",
+      "alt": "13 (6)"
+     },
+     {
+      "image": "/api/media/f35fb8cd-2d5a-47b4-a684-b4ee1a5441b0.jpg",
+      "alt": "14 (1)"
+     },
+     {
+      "image": "/api/media/6d3da3f8-2ea3-4dee-af71-58acc5c4d0cc.jpg",
+      "alt": "14 (10)"
+     },
+     {
+      "image": "/api/media/9319a4e4-8203-41e0-86e3-59d53778671b.jpg",
+      "alt": "15 (6)"
+     },
+     {
+      "image": "/api/media/e27e1b2d-d21d-4fd3-bcbd-3e8e08a81d0c.jpg",
+      "alt": "16 (16)"
+     },
+     {
+      "image": "/api/media/5d962abd-5c92-49be-938d-b591510e2d2e.jpg",
+      "alt": "17 (3)"
+     },
+     {
+      "image": "/api/media/50e39f57-d66c-460d-bb8a-fa64038bf797.jpg",
+      "alt": "18 (15)"
+     },
+     {
+      "image": "/api/media/0019abf8-d49a-4578-bec8-f548c77ce6c5.jpg",
+      "alt": "19 (4)"
+     },
+     {
+      "image": "/api/media/5026dd4c-49ce-49fe-80b3-2dddc8b9dddd.jpg",
+      "alt": "20 (19)"
+     },
+     {
+      "image": "/api/media/77c2a59b-fdb1-4dae-82f4-b78ff19be607.jpg",
+      "alt": "21 (12)"
+     },
+     {
+      "image": "/api/media/3214c934-18dd-41b1-8553-09fcd9700d7b.jpg",
+      "alt": "22 (4)"
+     },
+     {
+      "image": "/api/media/270554ce-1e9a-46f4-b4e6-146c37b7125c.jpg",
+      "alt": "23 (11)"
+     },
+     {
+      "image": "/api/media/75872819-6308-4576-ba68-b25117f1cc35.jpg",
+      "alt": "24 (4)"
+     },
+     {
+      "image": "/api/media/7946c861-a0fd-4392-966c-3a309b47b127.jpg",
+      "alt": "24 (13)"
+     },
+     {
+      "image": "/api/media/7c168e8b-92ec-4194-8337-ab69ce347250.jpg",
+      "alt": "25 (7)"
+     },
+     {
+      "image": "/api/media/91983264-4c46-409e-92b0-55cbc81750b7.jpg",
+      "alt": "26 (4)"
+     },
+     {
+      "image": "/api/media/cf351ad0-b9a1-4502-88fd-bc9e4848acf7.jpg",
+      "alt": "26 (9)"
+     },
+     {
+      "image": "/api/media/44074100-9b0b-4541-8613-7f50414f51b3.jpg",
+      "alt": "27 (1)"
+     },
+     {
+      "image": "/api/media/cbb5c73f-e955-498e-ac00-b4c74075773e.jpg",
+      "alt": "27 (13)"
+     },
+     {
+      "image": "/api/media/e512d323-1574-4d40-b278-837a896b8800.jpg",
+      "alt": "28 (2)"
+     },
+     {
+      "image": "/api/media/1c1fc58d-08dc-4c00-9b12-aade039acdcf.jpg",
+      "alt": "29 (5)"
+     },
+     {
+      "image": "/api/media/0e5f4086-6edf-4bc0-8304-6cf6fad82e61.jpg",
+      "alt": "30 (3)"
+     },
+     {
+      "image": "/api/media/3897a449-e9d7-49e6-a83f-0855901772d9.jpg",
+      "alt": "31 (10)"
+     },
+     {
+      "image": "/api/media/cbf29fbd-20dc-4793-8a4e-56bc60af2084.jpg",
+      "alt": "32 (7)"
+     },
+     {
+      "image": "/api/media/8a15b6c4-79b0-46f3-abca-2b33bbf3672a.jpg",
+      "alt": "33 (2)"
+     },
+     {
+      "image": "/api/media/3163eacf-8be5-45b5-9dbf-26c31180bed5.jpg",
+      "alt": "35 (3)"
+     },
+     {
+      "image": "/api/media/10815cb1-1600-4e42-b717-167b1f80426f.jpg",
+      "alt": "36 (9)"
+     },
+     {
+      "image": "/api/media/056d719b-8014-4f20-978b-b797538bedc5.jpg",
+      "alt": "37 (8)"
+     },
+     {
+      "image": "/api/media/8a88331a-9385-4595-a008-7fc1a037bb8b.jpg",
+      "alt": "38 (11)"
+     },
+     {
+      "image": "/api/media/94f00a34-4263-4f59-ad6f-01aee0d4826b.jpg",
+      "alt": "39 (3)"
+     },
+     {
+      "image": "/api/media/7cee07d8-54e0-4445-9d66-a83d757558a3.jpg",
+      "alt": "40 (8)"
+     },
+     {
+      "image": "/api/media/b7178296-b91e-4972-ab5d-56633c3f317c.jpg",
+      "alt": "41 (3)"
+     },
+     {
+      "image": "/api/media/0f8b40ee-78db-45f8-a241-378afe13db59.jpg",
+      "alt": "43 (2)"
+     },
+     {
+      "image": "/api/media/3407425e-6525-4028-a353-81fccd6e4ab5.jpg",
+      "alt": "44 (2)"
+     },
+     {
+      "image": "/api/media/2bf7dd55-3b59-40e0-9068-e54a12fce46b.jpg",
+      "alt": "46 (1)"
+     },
+     {
+      "image": "/api/media/e2dcdfb0-0ba6-4ff5-8256-59cdf2d506b8.jpg",
+      "alt": "47 (8)"
+     },
+     {
+      "image": "/api/media/da36ea6f-ddf8-4e1f-932f-8ec6926e303a.jpg",
+      "alt": "48 (2)"
+     },
+     {
+      "image": "/api/media/1d98e3bd-e59c-4e4a-9acd-f667867785d4.jpg",
+      "alt": "49 (11)"
+     },
+     {
+      "image": "/api/media/fe793189-a5e1-4892-960d-c0b06c96caa5.jpg",
+      "alt": "50 (8)"
+     },
+     {
+      "image": "/api/media/2c443160-2151-4b55-982c-15da6a48bcbe.jpg",
+      "alt": "51 (12)"
+     },
+     {
+      "image": "/api/media/af184291-f078-4ea8-910a-4a4f216e52ba.jpg",
+      "alt": "52 (2)"
+     },
+     {
+      "image": "/api/media/2abc7cc8-46d6-4b4a-87b4-6afa2a6a07df.jpg",
+      "alt": "54 (2)"
+     },
+     {
+      "image": "/api/media/bfd0d36a-a5d6-4462-94fd-41850931f4f4.jpg",
+      "alt": "55 (1)"
+     },
+     {
+      "image": "/api/media/63c8f7bb-f85f-484d-a21b-6f9824ab92ae.jpg",
+      "alt": "56 (8)"
+     },
+     {
+      "image": "/api/media/d3445eb6-b34d-4c12-b539-19e45c3527a4.jpg",
+      "alt": "FOT02638"
+     },
+     {
+      "image": "/api/media/b4801ec3-2029-4ce5-a43c-fb02dd707114.jpg",
+      "alt": "FOT03195"
+     },
+     {
+      "image": "/api/media/37925aae-d5bb-4ce7-ace2-96ef5641850f.jpg",
+      "alt": "FOT04378"
+     },
+     {
+      "image": "/api/media/c69d744e-1f63-449b-9640-f66147da3c54.jpg",
+      "alt": "FOT04457"
+     }
+    ]
+   }
+  ]
+ },
+ "revision": 39,
+ "updatedAt": "2026-12-17T10:56:21.280Z"
+}

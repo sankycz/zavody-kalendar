@@ -1,0 +1,484 @@
+name: Semerád Rally Team
+instagram: https://www.instagram.com/semerad_rally/
+tagline: Motorsport je náš život.
+footer: Rodinný tým. Společná vášeň. Zážitky, které zůstanou.
+credit: Web vytvořil BOXART
+
+services: Co děláme
+team: Náš tým
+racing: Liqui Moly Racing Days
+gallery: Galerie
+contact: Kontakt
+cta: Chci to zažít
+
+eyebrow: SEMERÁD RALLY TEAM
+title: VÍC NEŽ JEN
+accent: ZÁVODĚNÍ.
+description: Za volantem. Na sedadle spolujezdce. V srdci týmu.
+Zažij rally na vlastní kůži.
+imageAlt: Závodní Ford Fiesta na rally trati
+primary: Vyber si svůj zážitek
+secondary: Poznej náš tým
+caption: VÁŠEŇ, KTERÁ SE NEDÁ PŘEDAT.
+TU MUSÍŠ ZAŽÍT.
+scroll: Objev svět motorsportu
+
+eyebrow: 01 / VÍTEJ V NAŠEM SVĚTĚ
+title: ADRENALIN NA TRATI.
+SRDCEM JEDEN TÝM.
+text: Semerád Rally Tým  vznikl přirozeně – tak, jak vznikají věci, které mají smysl.
+
+Jsme rodinný tým. Každý má své místo — od závodní tratě až po zázemí.
+Veronika drží administrativu (a občas i noty jako navigátor), Kateřina administrativu a sociální sítě,
+Franta je náš klíčový mechanik s více než 15 lety po boku Pepy a  Mirek se stará
+o zážitky a  eventy.
+
+Semerád Rally není jen tým. Je to komunita lidí, přátel kteří milují auta a vše kolem nich
+
+A přesně to chceme sdílet s ostatními.
+link: Náš příběh
+
+eyebrow: 02 / CO DĚLÁME
+title: TVŮJ VSTUP
+DO SVĚTA RALLY.
+text: Od prvního svezení po vlastní start.
+Najdi si svůj způsob, jak být u toho.
+link: Prohlédnout zážitky
+
+slug: zazitkove-jizdy
+number: 01
+name: Zážitkové jízdy
+tag: PRO KAŽDÉHO, KDO CHCE VÍC
+summary: Motor, helma a okamžik, na který nezapomeneš.
+description: Přibliž se skutečnému závodění. Připravíme techniku, předáme zkušenosti a celým zážitkem tě provedeme krok za krokem. Podobu jízdy a dostupné možnosti domluvíme přímo s tebou.
+imageAlt: Příprava účastníka zážitkové jízdy
+features: Individuálně domluvený program
+features: Závodní technika a týmové zázemí
+features: Instruktáž a zkušenosti našeho týmu
+features: Zážitek pro jednotlivce i skupiny
+cta: Domluvit zážitkovou jízdu
+
+slug: teambuilding
+number: 02
+name: Teambuilding
+tag: Z KOLEGŮ SE STÁVÁ TÝM
+summary: Vyměňte zasedačku za závodní atmosféru.
+description: Připravíme pro vaši firmu den plný adrenalinu. Firemní závod, škola smyku, workshop závodního řízení nebo soutěže zručnosti. Program sestavíme podle vašich představ a zajistíme zázemí i catering.
+imageAlt: Společný briefing účastníků motorsportové akce
+features: Program na míru vaší firmě
+features: Závodění, škola smyku a workshopy
+features: Kompletní organizační servis
+features: Zázemí a catering
+cta: Naplánovat firemní akci
+
+slug: racing-day
+number: 03
+name: Liqui Moly Racing Days
+tag: PŘIJEĎ SI PRO SVŮJ ZÁŽITEK
+summary: Férové závodění. Skvělá parta. Čistá radost.
+description: Liqui Moly Racing Days vychází ze zkušeností Pepy Semeráda a z jednoduché myšlenky: pořádat závody, na které sami rádi jezdíme. Místo pro začátečníky i zkušené jezdce. Přijeď závodit nebo si užít atmosféru kolem trati.
+imageAlt: Závodní vozy připravené na Liqui Moly Racing Days
+features: Pro začátečníky i zkušené jezdce
+features: Přátelská atmosféra a komunita
+features: Organizace zkušeným týmem
+features: Aktuální termín na dotaz
+cta: Zjistit další Liqui Moly Racing Days
+
+slug: servis
+number: 04
+name: Servis a pronájem sportovních vozů
+tag: TECHNIKA, NA KTEROU SE SPOLEHNEŠ
+summary: O tvoje auto se postaráme, jako by bylo naše.
+description: Závodní vůz potřebuje systematickou péči. Zajišťujeme servisní zázemí od běžné údržby po kompletní přípravu na závody. Probereme s tebou stav techniky, potřebné úpravy i možnosti pronájmu sportovního vozu.
+imageAlt: Závodní technika Semerád Rally Team
+features: Běžná údržba a kontrola techniky
+features: Příprava závodního vozu
+features: Servisní zázemí pro motorsport
+features: Pronájem sportovních vozů
+cta: Domluvit servis nebo pronájem
+
+eyebrow: SEMERÁD RALLY TEAM / POTKÁME SE NA TRATI
+title: LIQUI MOLY
+RACING DAYS
+description: Série sedmi závodů  pro začátečníky bez závodní licence i pro pokročilé jezdce na uzavřeném okruhu v Driving Camp Kooperativa Sosonová u České Lípy, 
+
+Vyhlášení 3 celosezónních nejlepších jezdců a ve spolupráci s Motosalon Klokočka předání hodnotných cen, po posledním závodě 10.4.2026. 
+1. místo - skůtr Honda Vision
+2. a 3. místo - horské kolo
+
+Kategorie povolených vozů: 
+Třída 1 - do 1400 cm3 2WD s OTP (road)
+Třída 2 - do 1400 cm3 2WD bez OTP (race)
+Třída 3 - přes 1400 cm3 do 1600 cm3 2WD s OTP (road)
+Třída 4 - přes 1400 cm3 do 1600 cm3 2WD bez OTP (race)
+Třída 5 - přes 1600 cm3 do 2000 cm3 2WD s OTP (road)
+Třída 6 - přes 1600 cm3 do 2000 cm3 2WD bez OTP (race)
+Třída 7 - přes 2000 cm3 2WD s OTP (road)
+Třída 8 - přes 2000 cm3 2WD bez OTP (race)
+Třída 9 - vozy 4WD + speciály s OTP (road)
+Třída 10 - vozy 4WD + speciály bez OTP (race)
+status: PŘIHLÁŠKY NA ZÁVODY 16.1.2027
+note: Aktuální termín 16.1.2027
+Driving Kemp Kooperativa Sosnová - u České Lípy
+imageAlt: Seřazené závodní vozy na startu
+cta: Chci informace o Liqui Moly Racing Days
+email: (e-mail odstraněn)
+
+eyebrow: 04 / NAPLNO A ZBLÍZKA
+title: TOHLE SE
+NEDÁ VYPRÁVĚT.
+text: Momentky z tratě, ze zákulisí a ze společných zážitků.
+cta: Celá galerie
+
+alt: Závodní BMW na trati
+category: Na trati
+
+alt: Příprava helmy před zážitkovou jízdou
+category: Zážitky
+
+alt: Startovní pole Liqui Moly Racing Days
+category: Na trati
+
+alt: Společný briefing před akcí
+category: Tým
+
+alt: Účastník zážitkové jízdy ve voze
+category: Zážitky
+
+alt: Poháry na motorsportové akci
+category: Tým
+
+details: Zjistit víc
+back: Zpět na úvod
+included: Co tě čeká
+contact: Pojďme to domluvit
+contactText: Napiš nám svou představu. Společně vybereme program, termín a vhodnou podobu zážitku.
+all: Vše
+close: Zavřít
+instagram: Sleduj nás na Instagramu Semerad_rally
+admin: Administrace
+mail: Napsat e-mail
+phone: Zavolat
+gallery: Otevřít fotografii
+
+newsLabel: Aktuality
+resultsLabel: Výsledky
+albumsLabel: Galerie závodů
+registrationLabel: Přihláška na závody
+newsTitle: CO SE DĚJE
+NA TRATI.
+newsText: Aktuální informace ze závodů a ze zákulisí Liqui Moly Racing Days.
+newsEmpty: Novinky ze závodů zde brzy přidáme.
+resultsTitle: KAŽDÝ ZÁVOD.
+KAŽDÝ VÝSLEDEK.
+resultsText: Výsledkové listiny přehledně podle jednotlivých termínů.
+resultsEmpty: Po zveřejnění zde najdeš výsledky jednotlivých závodů.
+albumsTitle: ZPÁTKY
+NA TRAŤ.
+albumsText: Fotografie a momenty z každého závodního dne.
+albumsEmpty: Fotogalerie jednotlivých závodů zde brzy přidáme.
+registrationTitle: POSTAV SE
+NA START.
+registrationText: Přihlášku na další termín 16.1.2027.  Před odesláním si prosím přečti pravidla a všechna prohlášení ve formuláři.
+formUrl: https://docs.google.com/forms/d/e/1FAIpQLSeiAuwkxAsaeQkH9-fTfJIphMVBRKu5kKu6tNKJIAjL7zMlvg/viewform
+formOpen: Otevřít přihlášku v samostatném okně
+formHelp: Pokud se přihláška nezobrazuje, otevři ji v samostatném okně.
+download: Otevřít výsledky
+openAlbum: Prohlédnout fotografie
+backToAlbums: Zpět na galerie závodů
+photosLabel: Fotografií
+allDates: 25.10.2026
+filterLabel: Termín závodu
+noPhotos: Fotografie z tohoto závodu připravujeme.
+overviewLabel: Liqui Moly Racing Days
+overviewTitle: Liqui Moly Racing Days
+attachmentLabel: Stáhnout PDF
+linkLabel: Otevřít odkaz
+
+title: Mapa trati 16.1.2027
+
+title: HARMONOGRAM 5.12.2026
+text: Časový harmonogram na sobotu 14.11.2026
+
+title: 5.12.2026 Seznam přihlášených jezdců
+text: Průběžný seznam přihlášených jezdců v odkazu -(odkaz odstraněn)
+
+title: Mapa trati 5.12.2026
+
+title: PŘIHLÁŠKA NA 5.12.2026
+text: Přihláška na další termín závodu Liqui Moly Racing Days je otevřena! 
+
+Neváhej a přihlas se co nejdříve, ať tě nikdo nepředjede ještě před startem.
+
+ Najdeš ji v záložce Přihláška nebo na https://forms.gle/ogBjb6286LvVNXdt9
+
+title: Mapa trati 14.11.2026
+text: Každý termín nová mapa. Nastuduj si ji, ať tě nic nepřekvapí.
+
+title: 25.10.2026
+description: Výsledky z termínu 25.10.2026
+
+title: Třída 1
+fileUrl: https://www.semeradrally.cz/api/media/5b22ee75-1395-4c3f-9328-aac59bd0e93e.pdf
+
+title: Třída 2
+fileUrl: https://www.semeradrally.cz/api/media/d30367f4-e925-4dae-bdad-e5863ad84b29.pdf
+
+title: Třída 3
+fileUrl: https://www.semeradrally.cz/api/media/d00db65d-4965-45ff-aeb6-12e2a0393495.pdf
+
+title: Třída 4
+fileUrl: https://www.semeradrally.cz/api/media/cc3cd942-c66a-4c78-b4b6-0ec91aafb0e5.pdf
+
+title: Třída 5
+fileUrl: https://www.semeradrally.cz/api/media/a134a71e-9687-4b9a-aa70-eb3071825786.pdf
+
+title: Třída 6
+fileUrl: https://www.semeradrally.cz/api/media/b9aebdaa-6dbe-49e2-ab58-b8599227ceea.pdf
+
+title: Třída 7
+fileUrl: https://www.semeradrally.cz/api/media/80515b78-99a3-4e84-bd88-04d2dcce18f9.pdf
+
+title: Třída 8
+fileUrl: https://www.semeradrally.cz/api/media/4c00a1d8-1cf1-4b1c-b507-932a5998d5eb.pdf
+
+title: Třída 9
+fileUrl: https://www.semeradrally.cz/api/media/ee2aa8a5-b038-4cc4-9838-3be97e6181e9.pdf
+
+title: Třída 10
+fileUrl: https://www.semeradrally.cz/api/media/534b649b-d9ae-465b-90e0-4341abd27cb4.pdf
+
+title: Výsledky závodu 14.11.2026
+
+title: Celkové výsledky
+fileUrl: https://www.semeradrally.cz/api/media/cb7921e0-00bb-449a-afa5-53566d74c280.pdf
+
+title: Junioři
+fileUrl: https://www.semeradrally.cz/api/media/f2b6508e-d76f-4106-b547-71a301ab3a38.pdf
+
+title: Ford Fiesta Cup
+fileUrl: https://www.semeradrally.cz/api/media/0a9b2a37-8eef-440a-861a-a5cb48c5add1.pdf
+
+title: Ženy
+fileUrl: https://www.semeradrally.cz/api/media/9dfe9142-d51d-4880-9220-14903d50036a.pdf
+
+title: Třída 1
+fileUrl: https://www.semeradrally.cz/api/media/e87e57f7-9a82-4b34-86d4-238c9126b58c.pdf
+
+title: Třída 2
+fileUrl: https://www.semeradrally.cz/api/media/92124608-0f84-4b9b-a85e-78d245a9be51.pdf
+
+title: Třída 3
+fileUrl: https://www.semeradrally.cz/api/media/b38d3855-5fe0-4e9a-96ee-517e7512a265.pdf
+
+title: Třída 4
+fileUrl: https://www.semeradrally.cz/api/media/8a2342a0-1d13-4a1f-9257-8dbd51c28783.pdf
+
+title: Třída 5
+fileUrl: https://www.semeradrally.cz/api/media/c601f560-7864-49b2-b19e-ad473a1fb81b.pdf
+
+title: Třída 6
+fileUrl: https://www.semeradrally.cz/api/media/c728f2be-57be-4541-9ba0-387bc1b6ed94.pdf
+
+title: Třída 7
+fileUrl: https://www.semeradrally.cz/api/media/6bf65de3-3e8f-4cb8-9aad-25524bfb9089.pdf
+
+title: Třída 8
+fileUrl: https://www.semeradrally.cz/api/media/a4743478-150a-4a1f-a24c-17b6b3acdfcd.pdf
+
+title: Třída 9
+fileUrl: https://www.semeradrally.cz/api/media/3469c896-b6f0-4915-a525-194bcec58e86.pdf
+
+title: Třída 10
+fileUrl: https://www.semeradrally.cz/api/media/ac5b0331-c404-43bd-9ad8-f4b8aece13cd.pdf
+
+title: 5.12.2026
+description: Výsledky ze třetího závodu Liqui Moly Racing Days
+
+title: Celkové pořadí
+fileUrl: https://www.semeradrally.cz/api/media/6e8aa72a-f420-4f65-beb8-22d84e7f378e.pdf
+
+title: Junioři
+fileUrl: https://www.semeradrally.cz/api/media/41fbf19a-5ea6-4b46-93c0-96eb594fe55a.pdf
+
+title: Ženy
+fileUrl: https://www.semeradrally.cz/api/media/21d2e3db-673b-4210-b1a4-1cca7ff5e4b8.pdf
+
+title: Ford Fiesta Cup
+fileUrl: https://www.semeradrally.cz/api/media/d9c253e2-268b-489e-abd3-ff0ab91dbe6e.pdf
+
+title: Třída 1
+fileUrl: https://www.semeradrally.cz/api/media/51fccffa-1714-4add-99a3-a738a8978c7e.pdf
+
+title: Třída 2
+fileUrl: https://www.semeradrally.cz/api/media/38e8f0b6-bc30-4d63-a684-c76a37ceb9d4.pdf
+
+title: Třída 3
+fileUrl: https://www.semeradrally.cz/api/media/a69a87ca-522a-4551-94d1-cd466fdd9a7b.pdf
+
+title: Třída 4
+fileUrl: https://www.semeradrally.cz/api/media/c2806e6f-0317-40b7-b3cc-2c871394ba6a.pdf
+
+title: Třída 6
+fileUrl: https://www.semeradrally.cz/api/media/61684693-8093-47c3-8b84-9dc82c8a030e.pdf
+
+title: Třída 7
+fileUrl: https://www.semeradrally.cz/api/media/aa036d59-e435-45c4-8472-5a684102986b.pdf
+
+title: Třída 8
+fileUrl: https://www.semeradrally.cz/api/media/495ec1fb-ad09-410e-9db2-c75f4cef09a0.pdf
+
+title: Třída 9
+fileUrl: https://www.semeradrally.cz/api/media/31e42be4-3eb9-419f-b6ad-8b47cbc8aa67.pdf
+
+title: Třída 10
+fileUrl: https://www.semeradrally.cz/api/media/156804d2-212e-43be-aa76-e3fc19bc1ffd.pdf
+
+title: 25.10.2026
+description: Galerie Pavel Vokoun 25.10.2026
+
+alt: 1 (1)
+
+alt: 1 (3)
+
+alt: 1 (8)
+
+alt: 1 (11)
+
+alt: 1 (12)
+
+alt: 1 (15)
+
+alt: 1 (18)
+
+alt: 1 (20)
+
+alt: 1 (21)
+
+alt: 2 (4)
+
+alt: 2 (8)
+
+alt: 2 (9)
+
+alt: 2 (10)
+
+alt: 2 (12)
+
+alt: 2 (13)
+
+alt: 3 (2)
+
+alt: 4 (14)
+
+alt: 5 (2)
+
+alt: 6 (8)
+
+alt: 7 (1)
+
+alt: 8 (2)
+
+alt: 10 (4)
+
+alt: 11 (1)
+
+alt: 12 (7)
+
+alt: 13 (6)
+
+alt: 14 (1)
+
+alt: 14 (10)
+
+alt: 15 (6)
+
+alt: 16 (16)
+
+alt: 17 (3)
+
+alt: 18 (15)
+
+alt: 19 (4)
+
+alt: 20 (19)
+
+alt: 21 (12)
+
+alt: 22 (4)
+
+alt: 23 (11)
+
+alt: 24 (4)
+
+alt: 24 (13)
+
+alt: 25 (7)
+
+alt: 26 (4)
+
+alt: 26 (9)
+
+alt: 27 (1)
+
+alt: 27 (13)
+
+alt: 28 (2)
+
+alt: 29 (5)
+
+alt: 30 (3)
+
+alt: 31 (10)
+
+alt: 32 (7)
+
+alt: 33 (2)
+
+alt: 35 (3)
+
+alt: 36 (9)
+
+alt: 37 (8)
+
+alt: 38 (11)
+
+alt: 39 (3)
+
+alt: 40 (8)
+
+alt: 41 (3)
+
+alt: 43 (2)
+
+alt: 44 (2)
+
+alt: 46 (1)
+
+alt: 47 (8)
+
+alt: 48 (2)
+
+alt: 49 (11)
+
+alt: 50 (8)
+
+alt: 51 (12)
+
+alt: 52 (2)
+
+alt: 54 (2)
+
+alt: 55 (1)
+
+alt: 56 (8)
+
+alt: FOT02638
+
+alt: FOT03195
+
+alt: FOT04378
+
+alt: FOT04457
+
+updatedAt: 2026-12-17T10:56:21.280Z
