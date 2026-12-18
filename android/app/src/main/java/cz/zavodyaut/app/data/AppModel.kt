@@ -2,11 +2,14 @@ package cz.zavodyaut.app.data
 
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import cz.zavodyaut.app.BuildConfig
+import cz.zavodyaut.app.model.AndroidRelease
 import cz.zavodyaut.app.model.EventsResponse
 import cz.zavodyaut.app.model.Filters
 import cz.zavodyaut.app.model.ListMode
@@ -15,6 +18,7 @@ import cz.zavodyaut.app.model.RaceEvent
 import cz.zavodyaut.app.model.RegionsResponse
 import cz.zavodyaut.app.model.nextRace
 import cz.zavodyaut.app.model.prunedFavorites
+import cz.zavodyaut.app.model.updateNotice
 import cz.zavodyaut.app.model.visibleEvents
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -54,6 +58,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         private set
     var favorites by mutableStateOf<Map<String, String>>(emptyMap())
         private set
+    /** A newer APK on our website (notice at the top), null = nothing to offer. */
+    var update by mutableStateOf<AndroidRelease?>(null)
+        private set
 
     init {
         val prefs = store.getString(PREFS_KEY, null)
@@ -80,6 +87,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 if (events.isEmpty()) loadError = e.message ?: "Bez připojení k internetu."
             }
             runCatching { api.get("/api/regions", RegionsResponse.serializer()) }.getOrNull()?.let { regions = it.value.regions }
+            checkUpdate()
         } finally {
             loading = false
         }
@@ -89,6 +97,32 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         events = fetched.value.events
         lastIngestAt = fetched.value.lastIngestAt
         offlineSince = fetched.savedAt
+    }
+
+    // New version on the website
+
+    private suspend fun checkUpdate() {
+        val release = runCatching { api.get("/api/app/android", AndroidRelease.serializer()).value }.getOrNull()
+        update = updateNotice(release, BuildConfig.VERSION_CODE, store.getInt(DISMISSED_UPDATE_KEY, 0), installedFromPlay())
+    }
+
+    /** Hides the notice until an even newer version comes out. */
+    fun dismissUpdate() {
+        update?.let { store.edit().putInt(DISMISSED_UPDATE_KEY, it.versionCode).apply() }
+        update = null
+    }
+
+    private fun installedFromPlay(): Boolean {
+        val app = getApplication<Application>()
+        val installer = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                app.packageManager.getInstallSourceInfo(app.packageName).installingPackageName
+            } else {
+                @Suppress("DEPRECATION")
+                app.packageManager.getInstallerPackageName(app.packageName)
+            }
+        }.getOrNull()
+        return installer == "com.android.vending"
     }
 
     // Queries
@@ -129,5 +163,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val PREFS_KEY = "prefs-v1"
+        const val DISMISSED_UPDATE_KEY = "dismissed-update"
     }
 }

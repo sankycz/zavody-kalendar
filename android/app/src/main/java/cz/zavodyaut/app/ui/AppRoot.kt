@@ -1,6 +1,7 @@
 package cz.zavodyaut.app.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -75,7 +76,7 @@ fun AppRoot(model: AppModel, link: EventRoute?, onLinkHandled: () -> Unit) {
                         NavigationRailItem(selected, onClick, icon, label = { Text(tab.title) })
                     }
                 }
-                Graph(nav, model, Modifier.weight(1f))
+                Content(nav, model, Modifier.weight(1f))
             }
         } else {
             Scaffold(
@@ -88,7 +89,7 @@ fun AppRoot(model: AppModel, link: EventRoute?, onLinkHandled: () -> Unit) {
                     }
                 },
             ) { padding ->
-                Graph(nav, model, Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding()).statusBarsPadding())
+                Content(nav, model, Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding()).statusBarsPadding())
             }
         }
     }
@@ -124,6 +125,15 @@ private fun TabItems(
                 }
             },
         )
+    }
+}
+
+/** The screens, with the "Je nová verze" notice above them when there is one. */
+@Composable
+private fun Content(nav: NavHostController, model: AppModel, modifier: Modifier) {
+    Column(modifier) {
+        model.update?.let { UpdateBanner(it, onDismiss = model::dismissUpdate) }
+        Graph(nav, model, Modifier.weight(1f))
     }
 }
 

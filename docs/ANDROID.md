@@ -70,7 +70,11 @@ Appka se zatím nedistribuuje přes Google Play: podepsané APK se stahuje z na�
 
 ### Konfigurace vydání: `web/src/apps.ts`
 
-- `ANDROID_RELEASE`: `{ version, sizeLabel, url, certSha256 }`, `null` = ještě nevydáno.
+- `ANDROID_RELEASE`: `{ version, versionCode, sizeLabel, url, certSha256 }`, `null` = ještě nevydáno. `versionCode` = `versionCode` vydaného APK.
+
+### Upozornění na novou verzi v appce
+
+Appka po načtení závodů zavolá `GET /api/app/android` (`{ version, version_code, page }` z `ANDROID_RELEASE`, cache 1 h). Když je `version_code` vyšší než její vlastní, ukáže nahoře proužek „Je nová verze X – Stáhnout“ (otevře `/android`). Křížek ho skryje do další verze. Appka nainstalovaná z Google Play proužek neukazuje (aktualizuje ji Play). Bez oprávnění a bez běhu na pozadí, žádná systémová notifikace. Proto **při vydání nejdřív nahrát APK do R2, pak změnit `ANDROID_RELEASE` a nasadit web**, jinak by proužek vedl na starou verzi.
 - `IOS_APP_STORE_URL`: odkaz do App Storu, `null` = odznak „iPhone a iPad · brzy v App Storu“ bez odkazu.
 
 ### Stažení APK: `/download/<name>.apk`
