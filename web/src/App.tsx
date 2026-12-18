@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventListItem, EventsResponse } from "../../src/shared/types.ts";
+import { CALENDAR_PATH } from "../../src/shared/routes.ts";
 import { AppBadges } from "./AppBadges.tsx";
 import { EventDetailPage } from "./EventDetail.tsx";
 import { EventList } from "./EventList.tsx";
@@ -258,10 +259,10 @@ function ListPage({ filters }: { filters: Filters }) {
       {state.kind === "error" && (
         <div role="alert" className="glass mt-6 rounded-2xl p-4">
           <p className="font-semibold">Závody se nepodařilo načíst.</p>
-          {state.status === 503 && listHref(filters) !== "/" ? (
+          {state.status === 503 && listHref(filters) !== CALENDAR_PATH ? (
             <>
               <p className="mt-1 text-sm text-muted">Jste bez signálu a tento výběr v telefonu uložený není.</p>
-              <a href="/" className="mt-3 block text-sm font-semibold text-accent">
+              <a href={CALENDAR_PATH} className="mt-3 block text-sm font-semibold text-accent">
                 Zobrazit uložené nadcházející závody
               </a>
             </>

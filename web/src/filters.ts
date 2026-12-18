@@ -1,3 +1,4 @@
+import { CALENDAR_PATH } from "../../src/shared/routes.ts";
 import type { Discipline, Level } from "../../src/shared/types.ts";
 import { DISCIPLINE_LABEL, LEVEL_LABEL } from "./labels.ts";
 
@@ -65,7 +66,7 @@ function toParams(f: Filters, withView: boolean): URLSearchParams {
 /** Page URL for the list with these filters (shareable). */
 export function listHref(f: Filters): string {
   const q = toParams(f, true).toString();
-  return q ? `/?${q}` : "/";
+  return q ? `${CALENDAR_PATH}?${q}` : CALENDAR_PATH;
 }
 
 /** API URL for these filters (view is UI-only). */
@@ -101,5 +102,5 @@ export const EMPTY_FILTERS: Filters = { discipline: [], level: [], region: "", f
  * for the moment.
  */
 export function rememberedQuery(f: Filters): string {
-  return listHref({ ...EMPTY_FILTERS, discipline: f.discipline, level: f.level, region: f.region, view: f.view, fav: f.fav }).replace(/^\/\??/, "");
+  return listHref({ ...EMPTY_FILTERS, discipline: f.discipline, level: f.level, region: f.region, view: f.view, fav: f.fav }).split("?")[1] ?? "";
 }
