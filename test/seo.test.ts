@@ -58,6 +58,7 @@ describe("search engines", () => {
     expect(out).toContain(`<link rel="canonical" href="${ORIGIN}/" />`);
     expect(out).toContain('href="/kalendar"');
     expect(out).toContain('href="/android"');
+    expect(out).toContain('href="https://apps.apple.com/cz/app/z%C3%A1vody-aut/id6831540909?l=cs"');
     expect(out).toContain("142 nadcházejících závodů");
     expect(ldOf(out)).toMatchObject({ "@type": "WebSite", url: `${ORIGIN}/` });
     expect(out).toContain('"@type":"MobileApplication"');

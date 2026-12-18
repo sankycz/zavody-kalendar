@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import type { EventsResponse } from "../../../src/shared/types.ts";
 import { upcomingRaces } from "../../../src/shared/czech.ts";
 import { CALENDAR_PATH } from "../../../src/shared/routes.ts";
-import { ANDROID_PAGE, ANDROID_RELEASE, IOS_APP_STORE_URL } from "../apps.ts";
+import { AndroidBadge, AppStoreBadge } from "../AppBadges.tsx";
+import { ANDROID_RELEASE, IOS_APP_STORE_URL } from "../apps.ts";
 import { DISCIPLINE_COLOR } from "../Badges.tsx";
 import { formatDate } from "../format.ts";
 import { DISCIPLINE_LABEL } from "../labels.ts";
@@ -33,31 +34,6 @@ const SECTIONS: { id: SectionId; label: string }[] = [
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const PRIMARY = "press inline-flex min-h-12 items-center justify-center rounded-2xl bg-racing px-6 font-semibold text-white shadow-lg shadow-accent/30";
-const SECONDARY = "press inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl glass px-5 font-semibold";
-
-function AndroidGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5 fill-[#3ddc84]">
-      <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z" />
-    </svg>
-  );
-}
-
-/** iPhone and iPad: the App Store when the app is out, "soon" until then. */
-function IosLink({ className }: { className: string }) {
-  if (IOS_APP_STORE_URL) {
-    return (
-      <a href={IOS_APP_STORE_URL} target="_blank" rel="noopener" className={className}>
-        iPhone a iPad
-      </a>
-    );
-  }
-  return (
-    <span aria-disabled="true" className={`${className} cursor-default opacity-60`}>
-      iPhone a iPad: brzy v App Storu
-    </span>
-  );
-}
 
 function Section({ id, label, children, wide }: { id: SectionId; label: string; children: ReactNode; wide?: boolean }) {
   return (
@@ -87,10 +63,14 @@ export default function Landing() {
 
   useEffect(() => {
     markLandingSeen();
+    const title = document.title;
     document.title = "Závody aut v ČR – kalendář automobilových závodů";
-    // The text first, the map (MapLibre is large) right after the first paint.
+    // The text first, the map right after the first paint.
     const raf = requestAnimationFrame(() => setMapOn(true));
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.title = title;
+    };
   }, []);
 
   // Which section is on screen.
@@ -125,16 +105,17 @@ export default function Landing() {
   }, []);
 
   const target: MapTarget = useMemo(() => {
+    const whole = { ...CZ_VIEW, section: active };
     switch (active) {
       case "zavody":
-        return stats.topRegion ? { center: stats.topRegion.center, zoom: 8, dim: false } : { ...CZ_VIEW, dim: false };
+        return stats.topRegion ? { center: stats.topRegion.center, zoom: 8, dim: false, section: active } : { ...whole, dim: false };
       case "funkce":
-        return stats.next ? { center: stats.next.center, zoom: 10, dim: false } : { ...CZ_VIEW, dim: false };
+        return stats.next ? { center: stats.next.center, zoom: 10, dim: false, section: active } : { ...whole, dim: false };
       case "stahnout":
       case "poradatele":
-        return { ...CZ_VIEW, dim: true };
+        return { ...whole, dim: true };
       default:
-        return { ...CZ_VIEW, dim: false };
+        return { ...whole, dim: false };
     }
   }, [active, stats]);
 
@@ -189,15 +170,12 @@ export default function Landing() {
             Rally, vrchy, autokros, autoslalom, okruhy a drift. Termíny, místa na mapě a odkazy na pořadatele.
             {stats.count > 0 && <> V kalendáři je teď {upcomingRaces(stats.count)}.</>}
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href={CALENDAR_PATH} className={PRIMARY}>
-              Otevřít kalendář
-            </a>
-            <a href={ANDROID_PAGE} data-native className={SECONDARY}>
-              <AndroidGlyph />
-              Android
-            </a>
-            <IosLink className={SECONDARY} />
+          <a href={CALENDAR_PATH} className={`${PRIMARY} mt-7`}>
+            Otevřít kalendář na webu
+          </a>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <AppStoreBadge />
+            <AndroidBadge />
           </div>
         </Section>
 
@@ -243,31 +221,26 @@ export default function Landing() {
         <Section id="stahnout" label="Stáhni si to" wide>
           <h2 className={H2}>Na webu, v Androidu i na iPhonu</h2>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
-            <a href={CALENDAR_PATH} className="press glass flex flex-col rounded-2xl p-5 transition-opacity hover:opacity-90">
-              <span className="text-lg font-bold">Web</span>
-              <span className="mt-1 text-sm text-muted">Hned v prohlížeči, bez instalace. Můžeš si ho přidat na plochu telefonu.</span>
-              <span className="mt-4 font-semibold text-accent">Otevřít kalendář</span>
-            </a>
-            <a href={ANDROID_PAGE} data-native className="press glass flex flex-col rounded-2xl p-5 transition-opacity hover:opacity-90">
-              <span className="flex items-center gap-2 text-lg font-bold">
-                <AndroidGlyph />
-                Android
-              </span>
-              <span className="mt-1 text-sm text-muted">
-                {ANDROID_RELEASE ? `Aplikace ke stažení, verze ${ANDROID_RELEASE.version}, ${ANDROID_RELEASE.sizeLabel}.` : "Aplikace ke stažení."} Návod k instalaci je u ní.
-              </span>
-              <span className="mt-4 font-semibold text-accent">Stáhnout pro Android</span>
-            </a>
             <div className="glass flex flex-col rounded-2xl p-5">
-              <span className="text-lg font-bold">iPhone a iPad</span>
-              <span className="mt-1 text-sm text-muted">
-                {IOS_APP_STORE_URL ? "Aplikace v App Storu." : "Aplikace je na cestě do App Storu. Do té doby funguje web přidaný na plochu."}
+              <span className="text-lg font-bold">Web</span>
+              <span className="mt-1 mb-4 flex-1 text-sm text-muted">Hned v prohlížeči, bez instalace. Můžeš si ho přidat na plochu telefonu.</span>
+              <a href={CALENDAR_PATH} className="press inline-flex h-12 items-center justify-center rounded-xl bg-racing px-4 font-semibold text-white">
+                Otevřít kalendář
+              </a>
+            </div>
+            <div className="glass flex flex-col rounded-2xl p-5">
+              <span className="text-lg font-bold">iPhone, iPad a Mac</span>
+              <span className="mt-1 mb-4 flex-1 text-sm text-muted">
+                {IOS_APP_STORE_URL ? "Aplikace v App Storu, zdarma." : "Aplikace je na cestě do App Storu. Do té doby funguje web přidaný na plochu."}
               </span>
-              {IOS_APP_STORE_URL && (
-                <a href={IOS_APP_STORE_URL} target="_blank" rel="noopener" className="mt-4 font-semibold text-accent">
-                  Otevřít App Store
-                </a>
-              )}
+              <AppStoreBadge />
+            </div>
+            <div className="glass flex flex-col rounded-2xl p-5">
+              <span className="text-lg font-bold">Android</span>
+              <span className="mt-1 mb-4 flex-1 text-sm text-muted">
+                {ANDROID_RELEASE ? `Aplikace ke stažení, verze ${ANDROID_RELEASE.version}, ${ANDROID_RELEASE.sizeLabel}.` : "Aplikace ke stažení."} Návod k instalaci najdeš u ní.
+              </span>
+              <AndroidBadge />
             </div>
           </div>
         </Section>
@@ -285,7 +258,7 @@ export default function Landing() {
             <span className="mx-2">/</span>
             Designed by JS Visuals
             <span className="mx-2">/</span>
-            Robot Android je dílem Googlu (CC BY 3.0)
+            Robot Android je dílem Googlu (CC BY 3.0). Apple a App Store jsou ochranné známky Apple Inc.
           </p>
         </Section>
       </main>

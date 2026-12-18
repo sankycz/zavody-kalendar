@@ -13,6 +13,8 @@ export interface MapTarget {
   zoom: number;
   /** Fainter, behind text-heavy sections. */
   dim: boolean;
+  /** Id of the section whose text panel the map keeps clear of. */
+  section: string;
 }
 
 interface Props {
@@ -29,10 +31,12 @@ function reducedMotion(): boolean {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** On wide screens the text sits on the left: keep what the map shows to the right of it. */
-function padding(el: HTMLElement): maplibregl.PaddingOptions {
-  const wide = el.clientWidth >= 1024;
-  return { top: 0, bottom: 0, right: 0, left: wide ? Math.round(el.clientWidth * 0.45) : 0 };
+/** From tablet width the text panel sits on the left: keep what the map shows to the right of it. */
+function padding(el: HTMLElement, section: string): maplibregl.PaddingOptions {
+  const w = el.clientWidth;
+  const panel = document.getElementById(section)?.firstElementChild?.getBoundingClientRect();
+  const left = w >= 768 && panel ? Math.min(panel.right + 16, w - 220) : 0;
+  return { top: 60, bottom: 0, right: 0, left: Math.max(0, Math.round(left)) };
 }
 
 function colorExpression(): maplibregl.ExpressionSpecification {
@@ -60,7 +64,7 @@ export default function LandingMap({ points, highlight, target }: Props) {
           id: SOURCE,
           type: "circle",
           source: SOURCE,
-          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 4, 10, 7], "circle-color": colorExpression(), "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5, "circle-opacity": 0.95 },
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 5.5, 10, 9], "circle-color": colorExpression(), "circle-stroke-color": "#ffffff", "circle-stroke-width": 2, "circle-opacity": 0.95 },
         });
         m.addLayer({
           id: HIGHLIGHT,
@@ -74,7 +78,7 @@ export default function LandingMap({ points, highlight, target }: Props) {
       setFailed(true);
       return;
     }
-    made.map.setPadding(padding(container));
+    made.map.setPadding(padding(container, target.section));
     map.current = made.map;
     return () => {
       map.current = null;
@@ -95,18 +99,17 @@ export default function LandingMap({ points, highlight, target }: Props) {
   useEffect(() => {
     const m = map.current;
     if (!m || !el.current) return;
-    m.easeTo({ center: target.center, zoom: target.zoom, padding: padding(el.current), duration: reducedMotion() ? 0 : 1400, essential: false });
-  }, [target.center, target.zoom]);
+    m.easeTo({ center: target.center, zoom: target.zoom, padding: padding(el.current, target.section), duration: reducedMotion() ? 0 : 1400, essential: false });
+  }, [target.center, target.zoom, target.section]);
 
   if (failed) {
     return <div aria-hidden className="fixed inset-0 -z-0 bg-gradient-to-br from-accent/15 via-transparent to-accent-2/10" />;
   }
   return (
-    <div
-      ref={el}
-      aria-hidden
-      className={`pointer-events-none fixed inset-0 transition-opacity duration-700 ${target.dim ? "opacity-35" : "opacity-100"}`}
-    />
+    // MapLibre makes its container position: relative, so the fixed layer is a wrapper.
+    <div aria-hidden className={`pointer-events-none fixed inset-0 transition-opacity duration-700 ${target.dim ? "opacity-35" : "opacity-100"}`}>
+      <div ref={el} className="h-full w-full" />
+    </div>
   );
 }
 
