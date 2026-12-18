@@ -1,4 +1,5 @@
-import { APP_SITE_ASSOCIATION_PATH, appSiteAssociation } from "./appLinks.ts";
+import { APP_SITE_ASSOCIATION_PATH, ASSET_LINKS_PATH, appSiteAssociation, assetLinks } from "./appLinks.ts";
+import { DOWNLOAD_PREFIX, handleDownload } from "./downloads.ts";
 import Anthropic from "@anthropic-ai/sdk";
 import { getEvent, handleApi, pragueHour, todayInPrague } from "./api.ts";
 import { handleDoc } from "./docs.ts";
@@ -38,6 +39,10 @@ export interface Env {
   ORGANIZER_CHECK_LIMIT?: string;
   /** Max races whose stage documents are read per run (default 5). */
   STAGE_CHECK_LIMIT?: string;
+  /** SHA-256 fingerprints of the Android app's signing certificate(s), comma-separated "AB:CD:…"; empty: no App Links. */
+  ANDROID_CERT_SHA256?: string;
+  /** R2 bucket zavody-kalendar-downloads with the Android APK (/download/<name>.apk); missing: 404. */
+  DOWNLOADS?: R2Bucket;
 }
 
 /** Local (Prague) hour of the weekly run, see the crons in wrangler.jsonc. */
@@ -187,6 +192,8 @@ export default {
 
     // Universal Links of the iOS app: on every host, before the redirect (Apple doesn't follow it).
     if (url.pathname === APP_SITE_ASSOCIATION_PATH) return appSiteAssociation();
+    // Android App Links: likewise on every host and without a redirect.
+    if (url.pathname === ASSET_LINKS_PATH) return assetLinks(env.ANDROID_CERT_SHA256);
 
     const canonical = canonicalUrl(url, env.CANONICAL_HOST);
     if (canonical) return Response.redirect(canonical, 301);
@@ -250,6 +257,9 @@ export default {
     }
 
     if (url.pathname.startsWith("/api/")) return handleApi(request, env.DB);
+
+    // The Android app's APK (download page web/public/android.html).
+    if (url.pathname.startsWith(DOWNLOAD_PREFIX)) return handleDownload(request, env.DOWNLOADS);
 
     if (url.pathname === "/sitemap.xml" && request.method === "GET") return sitemap(request, env);
     if (url.pathname === "/" && request.method === "GET") return homePage(request, env);
