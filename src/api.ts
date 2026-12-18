@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { fold } from "./pipeline/normalize.ts";
 import { eventToIcs } from "./shared/calendar.ts";
+import { ANDROID_PAGE, ANDROID_RELEASE } from "../web/src/apps.ts";
 import { DISCIPLINES, LEVELS } from "./pipeline/schema.ts";
 import type {
   EventDetail,
@@ -253,6 +254,15 @@ const CACHE = { "Cache-Control": "public, max-age=300" };
 export async function handleApi(request: Request, db: D1Database): Promise<Response> {
   const url = new URL(request.url);
   if (request.method !== "GET") return new Response("Method Not Allowed", { status: 405 });
+
+  // The Android app installed from our website asks which version is here (in-app notice).
+  if (url.pathname === "/api/app/android") {
+    if (!ANDROID_RELEASE) return Response.json({ error: "not found" }, { status: 404 });
+    return Response.json(
+      { version: ANDROID_RELEASE.version, version_code: ANDROID_RELEASE.versionCode, page: ANDROID_PAGE },
+      { headers: { "Cache-Control": "public, max-age=3600" } },
+    );
+  }
 
   if (url.pathname === "/api/events") {
     const parsed = EventsQuery.safeParse(Object.fromEntries(url.searchParams));
