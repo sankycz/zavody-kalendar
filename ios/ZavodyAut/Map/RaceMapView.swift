@@ -178,6 +178,7 @@ struct RaceMapView: UIViewRepresentable {
         }
 
         func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
+            MapLabels.czech(style)
             guard parent.interactive else { return }
             add3DBuildings(to: style)
             // Once, when the map has its real size (not again on a light/dark style change).
