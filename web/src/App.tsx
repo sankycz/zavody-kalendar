@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventListItem, EventsResponse } from "../../src/shared/types.ts";
-import { CALENDAR_PATH } from "../../src/shared/routes.ts";
+import { CALENDAR_PATH, LANDING_FORCE } from "../../src/shared/routes.ts";
 import { AppBadges } from "./AppBadges.tsx";
 import { EventDetailPage } from "./EventDetail.tsx";
 import { EventList } from "./EventList.tsx";
@@ -337,9 +337,20 @@ function Orbs() {
   );
 }
 
+const Landing = lazy(() => import("./landing/Landing.tsx"));
+
 export function App() {
   const loc = useLocation();
   const detail = /^\/zavod\/([0-9a-f]{32})(\/zive)?\/?$/.exec(loc.pathname);
+
+  // "/" is the landing page (main.tsx sends visitors who have seen it to the calendar).
+  if (loc.pathname === "/") {
+    return (
+      <Suspense fallback={<div className="min-h-dvh" />}>
+        <Landing />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-dvh">
@@ -347,7 +358,7 @@ export function App() {
       <Intro />
       <header data-app-header className="sticky top-0 z-30 px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="glass-strong mx-auto flex h-14 max-w-3xl items-center justify-between rounded-2xl pr-2 pl-4">
-          <a href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
+          <a href={`/?${LANDING_FORCE}`} className="flex items-center gap-2.5 font-bold tracking-tight">
             <img src={LOGO} alt="" className="h-8 w-8 rounded-xl shadow-md shadow-black/25" />
             Závody aut v ČR
           </a>
@@ -373,6 +384,10 @@ export function App() {
             Designed by{" "}
             <a href="https://jsvisuals.cz" target="_blank" rel="noopener" className="font-semibold hover:text-fg">
               JS Visuals
+            </a>
+            {" · "}
+            <a href={`/?${LANDING_FORCE}`} className="hover:text-fg">
+              O aplikaci
             </a>
             {" · "}
             <a href="/soukromi.html" data-native className="hover:text-fg">
