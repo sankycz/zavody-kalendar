@@ -67,7 +67,7 @@ Appka se zatím nedistribuuje přes Google Play: podepsané APK se stahuje z na�
 - `/download/*` je v `run_worker_first` (`wrangler.jsonc`).
 - Adresa ke stažení: `https://www.zavody-aut.cz/download/zavody-aut.apk`.
 
-Jednorázově založit bucket a doplnit binding do `wrangler.jsonc` (místo je tam označené komentářem):
+Bucket a binding `DOWNLOADS` ve `wrangler.jsonc` už existují (založeno 18. 12. 2026). Pro nový účet by se bucket zakládal takto:
 
 ```bash
 npx wrangler r2 bucket create zavody-kalendar-downloads

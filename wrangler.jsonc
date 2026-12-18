@@ -53,8 +53,7 @@
       "database_id": "f7218d02-7f49-4b08-877f-49fecea6124f",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
   // Android APK downloads (/download/<name>.apk, src/downloads.ts), see docs/ANDROID.md.
-  // Add after creating the bucket (npx wrangler r2 bucket create zavody-kalendar-downloads):
-  // "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "zavody-kalendar-downloads" }]
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "zavody-kalendar-downloads" }]
 }
