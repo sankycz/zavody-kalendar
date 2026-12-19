@@ -2,10 +2,11 @@
 # Release build Android appky (podepsané APK pro stažení z webu).
 #   scripts/android-release.sh            jen build a kontrola podpisu
 #   scripts/android-release.sh --upload   navíc nahraje APK do R2 (zavody-kalendar-downloads)
+#   scripts/android-release.sh play       podepsané AAB pro Google Play
 # Klíč: ~/zavody-kalendar-keys/zavodyaut-release.jks (ZÁLOHOVAT! bez něj nejde vydat aktualizaci),
 # heslo: Klíčenka macOS, položka „zavodyaut-release-keystore“ (účet zavodyaut-android).
 # První klíč: scripts/android-release.sh --create-key
-# Výstup: android/app/build/outputs/apk/release/app-release.apk
+# Výstup: android/app/build/outputs/apk/release/app-release.apk, nebo …/bundle/release/app-release.aab
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -30,6 +31,14 @@ fi
 
 ZA_KEYSTORE_PASSWORD="$(security find-generic-password -a zavodyaut-android -s zavodyaut-release-keystore -w)"
 export ZA_KEYSTORE_PASSWORD
+
+if [[ "${1:-}" == "play" ]]; then
+  (cd android && ./gradlew bundleRelease --console=plain -q)
+  AAB=android/app/build/outputs/bundle/release/app-release.aab
+  "$JAVA_HOME/bin/keytool" -printcert -jarfile "$AAB" | grep -E "SHA256:"
+  ls -lh "$AAB"
+  exit 0
+fi
 
 (cd android && ./gradlew assembleRelease --console=plain -q)
 
