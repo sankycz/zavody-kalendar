@@ -14,7 +14,7 @@ import { distanceKm } from "./distance.ts";
 import { usePosition } from "./geo.ts";
 import { Intro } from "./Intro.tsx";
 import { LivePage } from "./LivePage.tsx";
-import { MapView } from "./MapView.tsx";
+import { MapToneSelect, MapView } from "./MapView.tsx";
 import { NextRace, nextRace } from "./NextRace.tsx";
 import { InstallCard, OfflineNotice } from "./Offline.tsx";
 import { setRaceOrder } from "./raceOrder.ts";
@@ -204,6 +204,7 @@ function ListPage({ filters }: { filters: Filters }) {
                     {count(events.filter((e) => e.lat != null).length)} na mapě
                   </span>
                 )}
+                <MapToneSelect />
               </div>
               <QuickChips filters={filters} onChange={onChange} />
               {bar}

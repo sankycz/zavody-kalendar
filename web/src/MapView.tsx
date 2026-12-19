@@ -1,9 +1,11 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { EventListItem } from "../../src/shared/types.ts";
+import { MAP_TONE_LABEL, type MapTone } from "./basemap.ts";
 import { DisciplineBadge, disciplineStyle } from "./Badges.tsx";
 import { formatDistance, type Position } from "./distance.ts";
 import { placeLabel } from "./EventList.tsx";
 import { dateRange, dayNumber, monthShort, relativeDay } from "./format.ts";
+import { setMapTone, usePrefs } from "./prefs.ts";
 
 const EventMap = lazy(() => import("./EventMap.tsx"));
 
@@ -50,6 +52,23 @@ function MapCard({ e, selected, km }: { e: EventListItem; selected: boolean; km:
   );
 }
 
+/** Brightness of the map; only in dark mode (the light mode always has the light map). */
+export function MapToneSelect() {
+  const { mapTone } = usePrefs();
+  return (
+    <label className="glass-strong hidden w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium dark:flex">
+      Mapa:
+      <select value={mapTone} onChange={(ev) => setMapTone(ev.target.value as MapTone)} className="cursor-pointer bg-transparent font-bold [&>option]:text-black">
+        {(["dark", "medium", "light"] as const).map((t) => (
+          <option key={t} value={t}>
+            {MAP_TONE_LABEL[t].toLowerCase()}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 /**
  * Edge-to-edge map with floating glass UI: `top` controls under the header,
  * a strip of race cards at the bottom. Tapping a marker scrolls the strip to its
@@ -67,12 +86,12 @@ export function MapView({
   top: ReactNode;
 }) {
   const wide = useIsWide();
+  const { mapTone } = usePrefs();
   const located = useMemo(() => events.filter((e) => e.lat != null && e.lng != null), [events]);
   // `fly`: chosen by the visitor (marker or strip) – the map follows; the initial pick only highlights.
   const [pick, setPick] = useState<{ id: string | null; fly: boolean }>({ id: null, fly: false });
   const selected = pick.id;
   const strip = useRef<HTMLDivElement>(null);
-  const fromMap = useRef(false);
 
   // Start at the first race of the list (the next one, or the nearest).
   useEffect(() => {
@@ -80,21 +99,18 @@ export function MapView({
   }, [located]);
 
   const onMarker = useCallback((id: string) => {
-    fromMap.current = true;
     setPick({ id, fly: true });
     strip.current?.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   }, []);
 
-  // Strip scrolled by hand: the card in the middle is the selected race.
+  // Strip scrolled by hand: the card in the middle is the selected race. The strip
+  // exists only once the races are loaded, so the listener waits for it.
+  const hasStrip = located.length > 0;
   useEffect(() => {
     const el = strip.current;
     if (!el) return;
     let t: ReturnType<typeof setTimeout> | undefined;
     const settle = () => {
-      if (fromMap.current) {
-        fromMap.current = false;
-        return;
-      }
       const mid = el.getBoundingClientRect().left + el.clientWidth / 2;
       let best: { id: string; d: number } | null = null;
       for (const c of el.querySelectorAll<HTMLElement>("[data-id]")) {
@@ -113,13 +129,13 @@ export function MapView({
       el.removeEventListener("scroll", onScroll);
       clearTimeout(t);
     };
-  }, []);
+  }, [hasStrip]);
 
   // Floating UI over the map: header + controls on top, card strip (+ dock on phones) at the bottom.
-  const padding = useMemo(() => ({ top: wide ? 168 : 150, bottom: wide ? 190 : 250 }), [wide]);
+  const padding = useMemo(() => ({ top: wide ? 232 : 170, bottom: wide ? 190 : 250 }), [wide]);
 
   return (
-    <div className="fixed inset-0 z-10">
+    <div className={`fixed inset-0 z-10 ${mapTone === "light" ? "map-light" : ""}`}>
       <Suspense fallback={<div className="h-full w-full animate-pulse bg-surface-2" />}>
         <EventMap events={located} me={me} selectedId={selected} follow={pick.fly} onSelect={onMarker} fullscreen padding={padding} className="h-full w-full" />
       </Suspense>

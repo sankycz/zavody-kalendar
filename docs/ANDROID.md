@@ -8,7 +8,7 @@ Nativní Kotlin + Jetpack Compose v `android/` (Gradle projekt, otevřít v Andr
 
 - `model/`: datové třídy API (kotlinx.serialization, snake_case, neznámé hodnoty výčtů spadnou na výchozí), české formátování dat (`Fmt.kt`, pásmo Europe/Prague), barvy a ikony disciplín (`Labels.kt`), filtry, hledání bez diakritiky, oblíbené, vzdálenost, parsování odkazů (`Filtering.kt`).
 - `data/`: `Api.kt` (OkHttp; úspěšná odpověď se uloží do `filesDir/api/`, bez sítě se použije uložená kopie), `AppModel.kt` (ViewModel, stav, nastavení v SharedPreferences), `Device.kt` (stav sítě, poloha, otevírání webu v Custom Tab, navigace, kalendář, sdílení).
-- `ui/`: seznam (mřížka na tabletu), mapa (MapLibre + OpenFreeMap, světlý/tmavý styl), detail se swipem mezi závody, filtry, oblíbené. Na širokém displeji NavigationRail místo spodní lišty.
+- `ui/`: seznam (mřížka na tabletu), mapa (MapLibre + OpenFreeMap, pás karet jako v iOS: swipe přeletí na závod, v tmavém režimu volba „Jas mapy“), detail se swipem mezi závody, filtry, oblíbené. Na širokém displeji NavigationRail místo spodní lišty.
 - Odkazy: App Links `https://www.zavody-aut.cz/zavod/<id>` (ověření přes `assetlinks.json`, viz níže) a schéma `zavodyaut://zavod/<id>` pro budoucí widget.
 - Oprávnění: internet, stav sítě, přibližná poloha (jen pro „Nejblíž mně“, ptá se až při použití). Kalendář přes `ACTION_INSERT`, bez oprávnění.
 
@@ -50,6 +50,7 @@ Build podepsaného APK, kontrola podpisu a nahrání do R2. Před každým vydá
 - Podpisový klíč: `~/zavody-kalendar-keys/zavodyaut-release.jks` (alias `zavodyaut`, platnost 100 let), heslo v Klíčence (`zavodyaut-release-keystore`, účet `zavodyaut-android`). Záloha .jks na iCloud Drive ve složce „Zavody aut - podpisovy klic Android“ (s README, bez hesla). Heslo nikdy do repozitáře.
 - Otisk SHA-256 (veřejný): `89:08:C5:25:C9:E3:AB:19:C2:2E:87:AE:C1:78:7E:A9:8B:F9:CF:4C:2B:8A:7D:98:8F:75:A5:9C:0B:2E:75:D2`.
 - **1.0** (versionCode 10), 18. 12. 2026: první APK na webu, 24 MB.
+- **1.2** (versionCode 12), 19. 12. 2026: mapa s pásem karet a přeletem na závod, volba jasu mapy v tmavém režimu.
 
 ### Ověření vývojáře u Googlu
 

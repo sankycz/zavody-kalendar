@@ -72,6 +72,14 @@ struct FilterSheet: View {
                         }
                         .pickerStyle(.segmented)
                     }
+                    section("Mapa v tmavém režimu") {
+                        Picker("Mapa v tmavém režimu", selection: $model.mapTone) {
+                            ForEach(MapTone.allCases) { tone in
+                                Text(tone.label).tag(tone)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
                 }
                 .padding(20)
             }

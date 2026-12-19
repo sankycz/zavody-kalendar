@@ -4,6 +4,7 @@ import SwiftUI
 /// Tapping a dot scrolls the strip to its race, swiping the strip flies the map to the race in the middle.
 struct MapScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     @State private var focus: MapFocus?
     @State private var scrolled: String?
     @State private var seq = 0
@@ -17,8 +18,8 @@ struct MapScreen: View {
         let events = model.visible(mode: .all, search: "")
         let located = events.filter { $0.lat != nil && $0.lng != nil }
         ZStack(alignment: .bottom) {
-            RaceMapView(events: events, focus: focus, overview: overview, bottomInset: Self.stripInset) { id in
-                choose(id, fly: true)
+            RaceMapView(events: events, tone: model.mapTone, focus: focus, overview: overview, bottomInset: Self.stripInset) { id in
+                choose(id)
                 withAnimation(Theme.spring) { scrolled = id }
             }
             .ignoresSafeArea(edges: [.horizontal, .bottom])
@@ -36,13 +37,13 @@ struct MapScreen: View {
             }
         }
         .onChange(of: located.map(\.id), initial: true) { _, ids in
-            // Start at the first race of the list (the next one); it is only highlighted, the map stays.
+            // Start at the first race of the list (the next one).
             guard let first = ids.first, !ids.contains(focus?.id ?? "") else { return }
-            choose(first, fly: false)
+            choose(first)
             scrolled = first
         }
         .onChange(of: scrolled) { _, id in
-            if let id, id != focus?.id { choose(id, fly: true) }
+            if let id, id != focus?.id { choose(id) }
         }
         .overlay(alignment: .top) {
             if let since = model.offlineSince {
@@ -57,6 +58,10 @@ struct MapScreen: View {
                     Label("Celá ČR", systemImage: "arrow.down.right.and.arrow.up.left")
                 }
             }
+            // The light mode has only the light map.
+            if scheme == .dark {
+                ToolbarItem(placement: .primaryAction) { toneMenu }
+            }
             ToolbarItem(placement: .primaryAction) { FilterButton(showFilters: $showFilters) }
         }
         .sheet(isPresented: $showFilters) {
@@ -70,9 +75,20 @@ struct MapScreen: View {
         .sensoryFeedback(.selection, trigger: focus?.id)
     }
 
-    private func choose(_ id: String, fly: Bool) {
+    private func choose(_ id: String) {
         seq += 1
-        focus = MapFocus(id: id, fly: fly, seq: seq)
+        focus = MapFocus(id: id, seq: seq)
+    }
+
+    private var toneMenu: some View {
+        @Bindable var model = model
+        return Menu {
+            Picker("Jas mapy", selection: $model.mapTone) {
+                ForEach(MapTone.allCases) { Text($0.label).tag($0) }
+            }
+        } label: {
+            Label("Jas mapy", systemImage: "circle.lefthalf.filled")
+        }
     }
 
     private func strip(_ located: [RaceEvent]) -> some View {
@@ -83,6 +99,8 @@ struct MapScreen: View {
                     ForEach(located) { e in
                         NavigationLink(value: EventRoute(id: e.id, source: "map")) {
                             EventCard(event: e)
+                                // The dark glass card needs a darker base over the light map.
+                                .background(.black.opacity(scheme == .dark && model.mapTone == .light ? 0.55 : 0), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                         }
                         .buttonStyle(PressStyle())
                         .frame(width: cardWidth)

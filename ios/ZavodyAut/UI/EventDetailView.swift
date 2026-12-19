@@ -172,7 +172,7 @@ struct EventDetailView: View {
         }
         actions(e).reveal(2, visible: appeared)
         if s.hasPoint {
-            RaceMapView(events: [s], interactive: false)
+            RaceMapView(events: [s], tone: model.mapTone, interactive: false)
                 .frame(height: 190)
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .overlay(alignment: .bottomLeading) {

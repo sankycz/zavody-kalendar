@@ -55,6 +55,7 @@ struct LiveView: View {
     let event: EventDetail
     let mode: LiveMode
 
+    @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var forecast: Fetched<Forecast>?
@@ -207,7 +208,7 @@ struct LiveView: View {
 
     @ViewBuilder private func radarSection(lat: Double, lng: Double) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            RadarMapView(center: .init(latitude: lat, longitude: lng), maps: radar, frame: frame)
+            RadarMapView(center: .init(latitude: lat, longitude: lng), tone: model.mapTone, maps: radar, frame: frame)
                 .frame(height: 300)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             if let radar, let current = radar.radar.past[safe: frame] {
