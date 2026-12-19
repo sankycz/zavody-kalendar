@@ -43,11 +43,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cz.zavodyaut.app.data.Api
 import cz.zavodyaut.app.data.AppModel
+import cz.zavodyaut.app.data.Handoff
 import cz.zavodyaut.app.model.Discipline
 import cz.zavodyaut.app.model.Filters
 import cz.zavodyaut.app.model.Level
@@ -60,6 +63,7 @@ import cz.zavodyaut.app.model.label
 @Composable
 fun FilterSheet(model: AppModel, onDismiss: () -> Unit) {
     val f = model.filters
+    val context = LocalContext.current
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             verticalArrangement = Arrangement.spacedBy(22.dp),
@@ -110,6 +114,10 @@ fun FilterSheet(model: AppModel, onDismiss: () -> Unit) {
                     }
                 }
             }
+            TextButton(
+                onClick = { Handoff.open(context, "${Api.BASE}/soukromi.html") },
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            ) { Text("Soukromí a podpora") }
             Spacer(Modifier.padding(bottom = 12.dp))
         }
     }

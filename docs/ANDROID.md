@@ -51,16 +51,19 @@ Build podepsaného APK, kontrola podpisu a nahrání do R2. Před každým vydá
 - Otisk SHA-256 (veřejný): `89:08:C5:25:C9:E3:AB:19:C2:2E:87:AE:C1:78:7E:A9:8B:F9:CF:4C:2B:8A:7D:98:8F:75:A5:9C:0B:2E:75:D2`.
 - **1.0** (versionCode 10), 18. 12. 2026: první APK na webu, 24 MB.
 - **1.2** (versionCode 12), 19. 12. 2026: mapa s pásem karet a přeletem na závod, volba jasu mapy v tmavém režimu.
+- **1.2.1** (versionCode 13), 19. 12. 2026: oprava čitelnosti seznamu v tmavém režimu, bez oprávnění k přesné poloze (přidávala ho MapLibre), odkaz „Soukromí a podpora“ ve filtrech.
 
 ### Ověření vývojáře u Googlu
 
-Google zavádí povinné ověření vývojáře i pro APK mimo Google Play (celosvětově od roku 2027). Balíček `cz.zavodyaut.app` se proto registruje v Google Play Console, ve stejném účtu jako Football Diary a Klidná faktura („Ing. Jakub Sankot“), s naším klíčem v Play App Signing (nahraný přes PEPK). APK z webu a verze z Play se pak navzájem aktualizují. Appka je v Play jen v interním testování (AAB z `./gradlew bundleRelease` se stejnými proměnnými jako release APK); veřejné vydání v Play by potřebovalo záznam v obchodu a formuláře v Obsahu aplikace. Do registrace Play Protect při instalaci varuje, že aplikaci nezná.
+Google zavádí povinné ověření vývojáře i pro APK mimo Google Play (celosvětově od roku 2027). Balíček `cz.zavodyaut.app` se proto registruje v Google Play Console, ve stejném účtu jako Football Diary a Klidná faktura („Ing. Jakub Sankot“), s naším klíčem v Play App Signing (nahraný přes PEPK). APK z webu a verze z Play se pak navzájem aktualizují. AAB pro Play se staví přes `./gradlew bundleRelease` se stejnými proměnnými jako release APK. Do registrace Play Protect při instalaci varuje, že aplikaci nezná.
 
 **Stav 18. 12. 2026:** appka „Závody aut“ (`cz.zavodyaut.app`) založená v Play Console (ID aplikace 4973690233577327876), čeština, zdarma, automatická ochrana proti instalaci mimo Play vypnutá. Google při založení vygeneroval vlastní klíč (`5A:A9:…`), ten byl před prvním vydáním nahrazen naším přes PEPK; Play App Signing i klíč pro nahrávání mají otisk `89:08:C5:…:75:D2` (stejný jako APK na webu). Interní testování: vydání 10 (1.0), seznam testerů „Interní testeři“. Podklady (AAB, `pepk.jar`, šifrovací klíč Google, zašifrovaný klíč) jsou v `~/zavody-kalendar-keys/play/`. AAB má přes 10 MB, do Play Console ho nahrává člověk přetažením.
 
+**Stav 19. 12. 2026:** 1.2.1 (13) je v interním testování a podaná ke kontrole pro veřejné vydání (Česko a Slovensko, řízené publikování vypnuté, po schválení se zveřejní sama). Formuláře v Obsahu aplikace i záznam v obchodu jsou vyplněné, grafika je v `marketing/play/`.
+
 ## Web a stahování
 
-Appka se zatím nedistribuuje přes Google Play: podepsané APK se stahuje z našeho webu. Všechno běží ve stejném Workeru jako web.
+Podepsané APK se stahuje z našeho webu. Všechno běží ve stejném Workeru jako web.
 
 ### Stránka `/android`
 
