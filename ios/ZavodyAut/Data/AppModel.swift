@@ -42,6 +42,21 @@ enum AppTheme: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// How bright the map is while the app is dark (the light mode always has the light map).
+enum MapTone: String, Codable, CaseIterable, Identifiable {
+    case dark, medium, light
+
+    var id: Self { self }
+
+    var label: String {
+        switch self {
+        case .dark: return "Tmavá"
+        case .medium: return "Střední"
+        case .light: return "Světlá"
+        }
+    }
+}
+
 /// Settings that stay only in this phone (no accounts, nothing goes to a server).
 private struct Prefs: Codable {
     var filters = Filters()
@@ -50,6 +65,7 @@ private struct Prefs: Codable {
     var favorites: [String: String] = [:]
     /// Optional: prefs saved before this field existed must still decode (favorites live here).
     var theme: AppTheme?
+    var mapTone: MapTone?
 }
 
 @MainActor
@@ -66,6 +82,7 @@ final class AppModel {
     var filters: Filters { didSet { save() } }
     var homeRegion: String? { didSet { save() } }
     var theme: AppTheme { didSet { save() } }
+    var mapTone: MapTone { didSet { save() } }
     private(set) var favorites: [String: String] {
         didSet {
             save()
@@ -82,6 +99,7 @@ final class AppModel {
         filters = prefs.filters
         homeRegion = prefs.homeRegion
         theme = prefs.theme ?? .system
+        mapTone = prefs.mapTone ?? .medium
         favorites = Self.pruned(prefs.favorites)
     }
 
@@ -166,7 +184,7 @@ final class AppModel {
     // MARK: Persistence
 
     private func save() {
-        let prefs = Prefs(filters: filters, homeRegion: homeRegion, favorites: favorites, theme: theme)
+        let prefs = Prefs(filters: filters, homeRegion: homeRegion, favorites: favorites, theme: theme, mapTone: mapTone)
         if let data = try? JSONEncoder().encode(prefs) {
             UserDefaults.standard.set(data, forKey: Self.prefsKey)
         }

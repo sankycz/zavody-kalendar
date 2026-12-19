@@ -8,7 +8,7 @@ import Observation
 ///   at most once in 6 hours and whenever the signal comes back;
 /// - by hand: "Uložit offline" in the detail.
 /// For each race: the detail (API cache), MapLibre offline packs of its surroundings in the
-/// light and dark style, and documents for spectators (schedule, map, regulations…) through
+/// three map styles (shared tiles), and documents for spectators (schedule, map, regulations…) through
 /// our document endpoint. Once a race is over, all of it is deleted.
 @MainActor
 @Observable
@@ -39,7 +39,7 @@ final class OfflineStore {
     private static let maxAuto = 8
     private static let syncEvery: TimeInterval = 6 * 3600
     private static let docKinds: Set<LinkKind> = [.harmonogram, .mapa, .divaci, .propozice, .plakat]
-    private static let styles = ["light", "dark"]
+    private static let styles = MapTone.allCases
 
     private let root: URL
     private var manifestURL: URL { root.appendingPathComponent("manifest.json") }
@@ -206,13 +206,14 @@ final class OfflineStore {
 
     private func ensurePacks(key: String, bounds: MLNCoordinateBounds, zoom: ClosedRange<Double>) async {
         let packs = await loadedPacks()
-        for style in Self.styles {
+        for tone in Self.styles {
+            let style = tone.rawValue
             if let existing = packs.first(where: { Self.context($0)?.key == key && Self.context($0)?.style == style }) {
                 if existing.state != .complete { existing.resume() }
                 continue
             }
             let region = MLNTilePyramidOfflineRegion(
-                styleURL: Basemap.style(style == "dark" ? .dark : .light),
+                styleURL: Basemap.style(tone),
                 bounds: bounds,
                 fromZoomLevel: zoom.lowerBound,
                 toZoomLevel: zoom.upperBound

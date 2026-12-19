@@ -73,6 +73,7 @@ export default function LandingMap({ points, highlight, target }: Props) {
           paint: { "circle-radius": 12, "circle-color": "rgba(225, 29, 46, 0.18)", "circle-stroke-color": "#e11d2e", "circle-stroke-width": 3 },
         });
       },
+      "dark",
     );
     if (!made) {
       setFailed(true);

@@ -353,8 +353,8 @@
   border: 2px solid #fff;
   background: var(--marker, var(--color-volny));
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
-  /* Never `transform`: MapLibre positions the marker with it. */
-  transition: scale 0.15s ease, box-shadow 0.15s ease;
+  /* Never `transform` or `scale`: MapLibre positions the marker with a transform and `scale` would multiply that shift too. */
+  transition: width 0.15s ease, height 0.15s ease, box-shadow 0.15s ease;
 }
 .map-marker.is-interactive { cursor: pointer; }
 .marker-mcr { --marker: var(--color-mcr); }
@@ -367,8 +367,14 @@
 .marker-selected {
   z-index: 2;
   opacity: 1;
-  scale: 1.45;
+  width: calc(var(--size, 14px) * 1.45);
+  height: calc(var(--size, 14px) * 1.45);
   box-shadow: 0 0 0 3px #fff, 0 0 14px var(--color-accent);
+}
+/* Light map under the dark UI: the glass needs its own darkness to stay readable. */
+:root.dark:has(.map-light) {
+  --color-glass: rgb(22 24 32 / 0.78);
+  --color-glass-strong: rgb(22 24 32 / 0.86);
 }
 /* Fullscreen map (MapView.tsx): controls clear of the floating header and card strip. */
 .map-fullscreen .maplibregl-ctrl-top-right,

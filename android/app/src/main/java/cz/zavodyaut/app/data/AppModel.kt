@@ -13,6 +13,7 @@ import cz.zavodyaut.app.model.AndroidRelease
 import cz.zavodyaut.app.model.EventsResponse
 import cz.zavodyaut.app.model.Filters
 import cz.zavodyaut.app.model.ListMode
+import cz.zavodyaut.app.model.MapTone
 import cz.zavodyaut.app.model.PlainJson
 import cz.zavodyaut.app.model.RaceEvent
 import cz.zavodyaut.app.model.RegionsResponse
@@ -31,6 +32,7 @@ private data class Prefs(
     val homeRegion: String? = null,
     /** Favorite race id → its last day ('YYYY-MM-DD'); forgotten 60 days after the race. */
     val favorites: Map<String, String> = emptyMap(),
+    val mapTone: MapTone = MapTone.Medium,
 )
 
 /** The list, filters and favorites shared by every screen (ios/…/Data/AppModel.swift). */
@@ -58,6 +60,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         private set
     var favorites by mutableStateOf<Map<String, String>>(emptyMap())
         private set
+    /** Brightness of the map in dark mode. */
+    var mapTone by mutableStateOf(MapTone.Medium)
+        private set
     /** A newer APK on our website (notice at the top), null = nothing to offer. */
     var update by mutableStateOf<AndroidRelease?>(null)
         private set
@@ -68,6 +73,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         filters = prefs.filters
         homeRegion = prefs.homeRegion
         favorites = prunedFavorites(prefs.favorites)
+        mapTone = prefs.mapTone
         refresh()
     }
 
@@ -147,6 +153,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         save()
     }
 
+    fun updateMapTone(tone: MapTone) {
+        mapTone = tone
+        save()
+    }
+
     // Favorites
 
     fun isFavorite(id: String) = favorites.containsKey(id)
@@ -157,7 +168,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun save() {
-        val prefs = Prefs(filters, homeRegion, favorites)
+        val prefs = Prefs(filters, homeRegion, favorites, mapTone)
         store.edit().putString(PREFS_KEY, PlainJson.encodeToString(Prefs.serializer(), prefs)).apply()
     }
 

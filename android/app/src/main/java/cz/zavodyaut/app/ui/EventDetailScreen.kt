@@ -243,7 +243,7 @@ private fun Content(model: AppModel, e: EventDetail, appeared: Boolean, onCalend
     if (s.hasPoint) {
         Reveal(appeared, 3) {
             Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(22.dp))) {
-                RaceMap(listOf(s), Modifier.fillMaxSize(), interactive = false)
+                RaceMap(listOf(s), Modifier.fillMaxSize(), tone = model.mapTone, interactive = false)
                 if (s.venue == null) {
                     Text(
                         "Poloha je střed obce, trať může být jinde.",

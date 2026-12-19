@@ -16,8 +16,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // versionCode must grow with every release (APK from the web and later Google Play).
-        versionCode = 11
-        versionName = "1.1"
+        versionCode = 12
+        versionName = "1.2"
     }
 
     // Release signing: the key and its password are NOT in the repository.

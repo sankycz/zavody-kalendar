@@ -3,10 +3,19 @@ import MapLibre
 import SwiftUI
 
 /// Vector map with OpenFreeMap tiles (OpenStreetMap data, free, no key) like the web
-/// (web/src/basemap.ts): Liberty in light mode, Dark natively in dark mode.
+/// (web/src/basemap.ts): Liberty in light mode, in dark mode the brightness the visitor picked.
 enum Basemap {
-    static func style(_ scheme: ColorScheme) -> URL {
-        URL(string: scheme == .dark ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty")!
+    static func style(_ tone: MapTone) -> URL {
+        let name = switch tone {
+        case .dark: "dark"
+        case .medium: "fiord"
+        case .light: "liberty"
+        }
+        return URL(string: "https://tiles.openfreemap.org/styles/\(name)")!
+    }
+
+    static func style(_ scheme: ColorScheme, tone: MapTone) -> URL {
+        style(scheme == .dark ? tone : .light)
     }
 
     /// Centre of Czechia.
@@ -19,16 +28,17 @@ enum Basemap {
     )
 }
 
-/// The race the map highlights. `fly` moves the camera to it, a new `seq` repeats that for the same race.
+/// The race the map highlights and flies to; a new `seq` repeats that for the same race.
 struct MapFocus: Equatable {
     let id: String
-    let fly: Bool
     let seq: Int
 }
 
 /// Races as coloured dots (discipline colour). Tapping a dot reports its race id.
 struct RaceMapView: UIViewRepresentable {
     var events: [RaceEvent]
+    /// Brightness of the map in dark mode.
+    var tone: MapTone
     /// false: a small preview in the detail, no gestures, centred on the one race.
     var interactive = true
     var focus: MapFocus?
@@ -43,7 +53,7 @@ struct RaceMapView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> MLNMapView {
-        let map = MLNMapView(frame: .zero, styleURL: Basemap.style(scheme))
+        let map = MLNMapView(frame: .zero, styleURL: Basemap.style(scheme, tone: tone))
         map.delegate = context.coordinator
         map.isRotateEnabled = interactive
         map.isPitchEnabled = interactive
@@ -65,7 +75,7 @@ struct RaceMapView: UIViewRepresentable {
 
     func updateUIView(_ map: MLNMapView, context: Context) {
         context.coordinator.parent = self
-        let style = Basemap.style(scheme)
+        let style = Basemap.style(scheme, tone: tone)
         if map.styleURL != style { map.styleURL = style }
         context.coordinator.sync(map)
         context.coordinator.applyFocus(map)
@@ -90,6 +100,8 @@ struct RaceMapView: UIViewRepresentable {
         }
 
         func setPicked(_ picked: Bool, animated: Bool) {
+            // Races at the same place lie on top of each other: the picked one must be seen.
+            layer.zPosition = picked ? 1 : 0
             let scale: CGAffineTransform = picked ? CGAffineTransform(scaleX: 1.55, y: 1.55) : .identity
             guard animated else { transform = scale; return }
             UIView.animate(withDuration: 0.4, delay: 0, usingSpringWithDamping: 0.5, initialSpringVelocity: 0.8) {
@@ -106,11 +118,14 @@ struct RaceMapView: UIViewRepresentable {
         private var pickedID: String?
         private var lastSeq: Int?
         private var lastOverview = 0
+        /// Where the camera flew last; nil after "Celá ČR".
+        private var place: CLLocationCoordinate2D?
 
         /// Tilted close-up like the stadium detail in Football Diary; close enough for 3D buildings (zoom 14+).
         private static let raceDistance: CLLocationDistance = 1500
         private static let racePitch: CGFloat = 60
         private static let raceHeading: CLLocationDirection = 340
+        private static let orbit: CLLocationDirection = 60
 
         init(_ parent: RaceMapView) { self.parent = parent }
 
@@ -139,16 +154,22 @@ struct RaceMapView: UIViewRepresentable {
         func applyFocus(_ map: MLNMapView) {
             if parent.overview != lastOverview {
                 lastOverview = parent.overview
+                place = nil
                 showCzechia(map, duration: Self.reduceMotion ? 0 : 1)
             }
-            guard let focus = parent.focus, focus.seq != lastSeq else { return }
+            // The flight waits for the loaded map (it would be lost under the first fit to Czechia).
+            guard fitted, let focus = parent.focus, focus.seq != lastSeq, let target = annotations[focus.id] else { return }
             lastSeq = focus.seq
             pick(focus.id, on: map)
-            guard focus.fly, let target = annotations[focus.id] else { return }
-            let heading = map.direction == 0 ? Self.raceHeading : map.direction
+            let samePlace = place.map { $0.latitude == target.coordinate.latitude && $0.longitude == target.coordinate.longitude } ?? false
+            place = target.coordinate
+            // Next race at the same track: the camera circles a little, so it is clear the map reacted.
+            let heading = samePlace ? map.direction + Self.orbit : Self.raceHeading
             let camera = MLNMapCamera(lookingAtCenter: target.coordinate, acrossDistance: Self.raceDistance, pitch: Self.racePitch, heading: heading)
             if Self.reduceMotion {
                 map.setCamera(camera, animated: false)
+            } else if samePlace {
+                map.setCamera(camera, withDuration: 1.2, animationTimingFunction: CAMediaTimingFunction(name: .easeInEaseOut))
             } else {
                 map.fly(to: camera, withDuration: 1.6, completionHandler: nil)
             }
@@ -185,16 +206,20 @@ struct RaceMapView: UIViewRepresentable {
             guard !fitted, mapView.bounds.width > 0 else { return }
             fitted = true
             showCzechia(mapView, duration: 0)
+            applyFocus(mapView)
         }
 
-        /// The Liberty style has them already, Dark does not (same as Football Diary).
+        /// The Liberty style has them already, Dark and Fiord do not (same as Football Diary).
         private func add3DBuildings(to style: MLNStyle) {
             guard style.layer(withIdentifier: "building-3d") == nil,
                   let tiles = style.source(withIdentifier: "openmaptiles") else { return }
             let layer = MLNFillExtrusionStyleLayer(identifier: "building-3d", source: tiles)
             layer.sourceLayerIdentifier = "building"
             layer.minimumZoomLevel = 14
-            layer.fillExtrusionColor = NSExpression(forConstantValue: UIColor(red: 0.2, green: 0.22, blue: 0.26, alpha: 1))
+            let color = parent.tone == .medium
+                ? UIColor(red: 0.42, green: 0.48, blue: 0.62, alpha: 1)
+                : UIColor(red: 0.2, green: 0.22, blue: 0.26, alpha: 1)
+            layer.fillExtrusionColor = NSExpression(forConstantValue: color)
             layer.fillExtrusionHeight = NSExpression(mglJSONObject: ["coalesce", ["get", "render_height"], 6])
             layer.fillExtrusionBase = NSExpression(mglJSONObject: ["coalesce", ["get", "render_min_height"], 0])
             layer.fillExtrusionOpacity = NSExpression(forConstantValue: 0.85)

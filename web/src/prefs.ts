@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { EventListItem } from "../../src/shared/types.ts";
+import { DEFAULT_MAP_TONE, isMapTone, type MapTone } from "./basemap.ts";
 
 // What the visitor keeps without an account: favourite races, home region, last
 // list filters. Only in this browser (localStorage; for an installed app the
@@ -15,10 +16,12 @@ export interface Prefs {
   lastList: string;
   /** The landing page on "/" has been shown; "/" goes straight to the calendar from then on. */
   landingSeen: boolean;
+  /** Brightness of the map in dark mode. */
+  mapTone: MapTone;
 }
 
 const KEY = "prefs-v1";
-const EMPTY: Prefs = { favorites: {}, homeRegion: null, lastList: "", landingSeen: false };
+const EMPTY: Prefs = { favorites: {}, homeRegion: null, lastList: "", landingSeen: false, mapTone: DEFAULT_MAP_TONE };
 /** Favourites are forgotten this long after the race. */
 const KEEP_PAST_DAYS = 60;
 
@@ -31,6 +34,7 @@ function read(): Prefs {
           homeRegion: typeof v.homeRegion === "string" ? v.homeRegion : null,
           lastList: typeof v.lastList === "string" ? v.lastList : "",
           landingSeen: v.landingSeen === true,
+          mapTone: isMapTone(v.mapTone) ? v.mapTone : DEFAULT_MAP_TONE,
         }
       : EMPTY;
   } catch {
@@ -91,6 +95,10 @@ export function toggleFavorite(e: { id: string } & FavoriteRace): void {
 
 export function setHomeRegion(region: string | null): void {
   update({ homeRegion: region || null });
+}
+
+export function setMapTone(mapTone: MapTone): void {
+  update({ mapTone });
 }
 
 export function rememberList(query: string): void {

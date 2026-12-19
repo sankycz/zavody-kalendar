@@ -17,6 +17,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import cz.zavodyaut.app.model.MapTone
 import cz.zavodyaut.app.model.RaceEvent
 import cz.zavodyaut.app.model.hex
 import cz.zavodyaut.app.model.showsPlaceName
@@ -38,19 +39,21 @@ import org.maplibre.geojson.Point
 
 /**
  * Vector map with OpenFreeMap tiles (OpenStreetMap data, free, no key) like the web
- * (web/src/basemap.ts): Liberty in light mode, Dark in dark mode.
+ * (web/src/basemap.ts); the styles are in model/MapTone.kt.
  */
 object Basemap {
-    fun style(dark: Boolean) =
-        if (dark) "https://tiles.openfreemap.org/styles/dark" else "https://tiles.openfreemap.org/styles/liberty"
-
     /** Centre of Czechia. */
     val czechia = LatLng(49.8, 15.47)
 }
 
+/** The race the map highlights and flies to; a new `seq` repeats that for the same race. */
+data class MapFocus(val id: String, val seq: Int)
+
 private const val SOURCE = "races"
 private const val LAYER = "race-dots"
 private const val SELECTED_LAYER = "race-selected"
+private const val PICKED_LAYER = "race-picked"
+private const val RACE_ZOOM = 12.0
 
 private fun features(events: List<RaceEvent>): FeatureCollection =
     FeatureCollection.fromFeatures(
@@ -75,11 +78,17 @@ fun RaceMap(
     events: List<RaceEvent>,
     modifier: Modifier = Modifier,
     interactive: Boolean = true,
-    selected: String? = null,
+    tone: MapTone = MapTone.Medium,
+    focus: MapFocus? = null,
+    /** Raising it returns the camera to the whole of Czechia. */
+    overview: Int = 0,
+    /** Height of the cards floating over the map, px: the race is centred above them. */
+    bottomInset: Int = 0,
     onSelect: (String?) -> Unit = {},
 ) {
     val context = LocalContext.current
-    val dark = isSystemInDarkTheme()
+    val styleUrl = MapTone.styleUrl(isSystemInDarkTheme(), tone)
+    val selected = focus?.id
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val select by rememberUpdatedState(onSelect)
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
@@ -136,11 +145,11 @@ fun RaceMap(
         }
     }
 
-    // Style follows light/dark mode.
-    LaunchedEffect(map, dark) {
+    // Style follows light/dark mode and the chosen brightness.
+    LaunchedEffect(map, styleUrl) {
         val m = map ?: return@LaunchedEffect
         style = null
-        m.setStyle(Style.Builder().fromUri(Basemap.style(dark))) { s ->
+        m.setStyle(Style.Builder().fromUri(styleUrl)) { s ->
             czechLabels(s)
             s.addSource(GeoJsonSource(SOURCE, features(events)))
             s.addLayer(
@@ -158,6 +167,15 @@ fun RaceMap(
                     PropertyFactory.circleStrokeWidth(3f),
                 ),
             )
+            // Races at the same place lie on top of each other: the picked one is drawn last.
+            s.addLayer(
+                CircleLayer(PICKED_LAYER, SOURCE).withProperties(
+                    PropertyFactory.circleRadius(12f),
+                    PropertyFactory.circleColor(Expression.get("color")),
+                    PropertyFactory.circleStrokeColor("#FFFFFF"),
+                    PropertyFactory.circleStrokeWidth(3f),
+                ).withFilter(Expression.eq(Expression.get("id"), Expression.literal(selected ?: ""))),
+            )
             style = s
         }
     }
@@ -166,7 +184,9 @@ fun RaceMap(
     LaunchedEffect(style, events, selected) {
         val s = style ?: return@LaunchedEffect
         (s.getSource(SOURCE) as? GeoJsonSource)?.setGeoJson(features(events))
-        (s.getLayer(SELECTED_LAYER) as? CircleLayer)?.setFilter(Expression.eq(Expression.get("id"), Expression.literal(selected ?: "")))
+        for (id in listOf(SELECTED_LAYER, PICKED_LAYER)) {
+            (s.getLayer(id) as? CircleLayer)?.setFilter(Expression.eq(Expression.get("id"), Expression.literal(selected ?: "")))
+        }
         if (!interactive) {
             events.firstOrNull { it.lat != null && it.lng != null }?.let { e ->
                 map?.cameraPosition = CameraPosition.Builder().target(LatLng(e.lat!!, e.lng!!)).zoom(11.0).build()
@@ -174,11 +194,25 @@ fun RaceMap(
         }
     }
 
-    // A selected race is brought into view.
-    LaunchedEffect(map, selected) {
+    // The map flies to the selected race, close enough to see where it is.
+    LaunchedEffect(map, focus) {
         val m = map ?: return@LaunchedEffect
         val e = events.firstOrNull { it.id == selected && it.lat != null && it.lng != null } ?: return@LaunchedEffect
-        if (interactive) m.animateCamera(CameraUpdateFactory.newLatLng(LatLng(e.lat!!, e.lng!!)), 450)
+        if (!interactive) return@LaunchedEffect
+        val camera = CameraPosition.Builder().target(LatLng(e.lat!!, e.lng!!))
+            .zoom(maxOf(m.cameraPosition.zoom, RACE_ZOOM))
+            .padding(doubleArrayOf(0.0, 0.0, 0.0, bottomInset.toDouble()))
+            .build()
+        m.animateCamera(CameraUpdateFactory.newCameraPosition(camera), 1200)
+    }
+
+    LaunchedEffect(map, overview) {
+        val m = map ?: return@LaunchedEffect
+        if (overview == 0) return@LaunchedEffect
+        val camera = CameraPosition.Builder().target(Basemap.czechia).zoom(5.9)
+            .padding(doubleArrayOf(0.0, 0.0, 0.0, bottomInset.toDouble()))
+            .build()
+        m.animateCamera(CameraUpdateFactory.newCameraPosition(camera), 900)
     }
 
     AndroidView(factory = { view }, modifier = modifier)

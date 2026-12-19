@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_FILTERS, activeFilterCount, eventsApiUrl, listHref, parseFilters, rememberedQuery, seasonOf, seasonRange } from "../web/src/filters.ts";
+import { DEFAULT_MAP_TONE, MAP_STYLES, isMapTone, mapStyle, showsPlaceName } from "../web/src/basemap.ts";
 import { distanceKm, formatDistance } from "../web/src/distance.ts";
 
 describe("season switch", () => {
@@ -64,5 +65,28 @@ describe("kept in the browser", () => {
     const f = { ...EMPTY_FILTERS, discipline: ["vrch" as const], region: "Zlínský kraj", view: "map" as const, fav: true, from: "2026-10-01", q: "Ecce", sort: "near" as const };
     expect(rememberedQuery(f)).toBe("discipline=vrch&region=Zl%C3%ADnsk%C3%BD+kraj&view=map&fav=1");
     expect(rememberedQuery(EMPTY_FILTERS)).toBe("");
+  });
+});
+
+describe("map brightness", () => {
+  it("applies only in dark mode", () => {
+    for (const tone of ["dark", "medium", "light"] as const) {
+      expect(mapStyle(false, tone)).toBe(MAP_STYLES.light);
+      expect(mapStyle(true, tone)).toBe(MAP_STYLES[tone]);
+    }
+  });
+
+  it("ignores an unknown saved value", () => {
+    expect(isMapTone(DEFAULT_MAP_TONE)).toBe(true);
+    expect(isMapTone("toString")).toBe(false);
+    expect(isMapTone(undefined)).toBe(false);
+  });
+});
+
+describe("map labels", () => {
+  it("switches place names to Czech and leaves road numbers", () => {
+    expect(showsPlaceName(["case", ["has", "name:nonlatin"], ["get", "name:latin"], ["coalesce", ["get", "name_en"], ["get", "name"]]])).toBe(true);
+    expect(showsPlaceName(["to-string", ["get", "ref"]])).toBe(false);
+    expect(showsPlaceName(undefined)).toBe(false);
   });
 });

@@ -6,6 +6,8 @@ import SwiftUI
 /// 100 requests a minute), the others are hidden by opacity.
 struct RadarMapView: UIViewRepresentable {
     let center: CLLocationCoordinate2D
+    /// Brightness of the map in dark mode.
+    let tone: MapTone
     let maps: RadarMaps?
     let frame: Int
 
@@ -16,7 +18,7 @@ struct RadarMapView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> MLNMapView {
-        let map = MLNMapView(frame: .zero, styleURL: Basemap.style(scheme))
+        let map = MLNMapView(frame: .zero, styleURL: Basemap.style(scheme, tone: tone))
         map.delegate = context.coordinator
         map.isRotateEnabled = false
         map.isPitchEnabled = false
@@ -30,7 +32,7 @@ struct RadarMapView: UIViewRepresentable {
 
     func updateUIView(_ map: MLNMapView, context: Context) {
         context.coordinator.parent = self
-        let style = Basemap.style(scheme)
+        let style = Basemap.style(scheme, tone: tone)
         if map.styleURL != style { map.styleURL = style }
         context.coordinator.apply(map)
     }
