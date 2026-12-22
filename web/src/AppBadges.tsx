@@ -1,4 +1,4 @@
-import { ANDROID_PAGE, ANDROID_RELEASE, IOS_APP_STORE_URL } from "./apps.ts";
+import { IOS_APP_STORE_URL, PLAY_STORE_URL } from "./apps.ts";
 
 // Store-style badges for the native apps (black, rounded, like the store badges).
 // No Google Play badge: the Android app is a download from our website, not on Google Play.
@@ -33,17 +33,12 @@ function Label({ small, big }: { small: string; big: string }) {
   );
 }
 
-/** Black store-style badge: the Android download page (static, outside the SPA router). */
+/** Black store-style badge: Závody aut on Google Play. */
 export function AndroidBadge() {
   return (
-    <a
-      href={ANDROID_PAGE}
-      data-native
-      className={`${BADGE} press transition-opacity hover:opacity-85`}
-      {...(ANDROID_RELEASE ? { title: `Verze ${ANDROID_RELEASE.version}, ${ANDROID_RELEASE.sizeLabel}` } : {})}
-    >
+    <a href={PLAY_STORE_URL} data-native className={`${BADGE} press transition-opacity hover:opacity-85`}>
       <AndroidIcon />
-      <Label small="Stáhnout pro" big="Android" />
+      <Label small="Stáhnout na" big="Google Play" />
     </a>
   );
 }

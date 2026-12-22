@@ -1,7 +1,7 @@
 import type { EventDetail } from "./shared/types.ts";
 import { DISCIPLINE_LABEL, countryLabel } from "../web/src/labels.ts";
 import { eventMeta } from "./eventMeta.ts";
-import { IOS_APP_STORE_URL } from "../web/src/apps.ts";
+import { IOS_APP_STORE_URL, PLAY_STORE_URL } from "../web/src/apps.ts";
 import { upcomingRaces } from "./shared/czech.ts";
 import { CALENDAR_PATH } from "./shared/routes.ts";
 
@@ -106,7 +106,7 @@ export function landingSeoHtml(html: string, origin: string, upcoming: number): 
     (upcoming > 0 ? ` Teď v kalendáři: ${upcomingRaces(upcoming)}.` : "") +
     `</p><ul>` +
     `<li><a href="${CALENDAR_PATH}">Otevřít kalendář na webu</a></li>` +
-    `<li><a href="/android">Aplikace pro Android (APK)</a></li>` +
+    `<li><a href="${PLAY_STORE_URL}">Aplikace pro Android na Google Play</a></li>` +
     `<li><a href="${IOS_APP_STORE_URL}">Aplikace pro iPhone, iPad a Mac v App Storu</a></li>` +
     `</ul><h2>Pro pořadatele</h2><p>Chybí tu váš závod nebo je špatně termín? <a href="https://jsvisuals.cz">Ozvěte se</a>.</p></main>`;
   const app = {
@@ -117,7 +117,7 @@ export function landingSeoHtml(html: string, origin: string, upcoming: number): 
     applicationCategory: "SportsApplication",
     inLanguage: "cs",
     offers: { "@type": "Offer", price: "0", priceCurrency: "CZK" },
-    downloadUrl: `${origin}/android`,
+    downloadUrl: PLAY_STORE_URL,
   };
   return inRoot(inHead(html, `<link rel="canonical" href="${origin}/" />\n    ${jsonLd(website(origin))}\n    ${jsonLd(app)}`), body);
 }

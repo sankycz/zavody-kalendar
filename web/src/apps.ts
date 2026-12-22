@@ -28,5 +28,8 @@ export const ANDROID_RELEASE: AndroidRelease | null = {
 
 export const IOS_APP_STORE_URL: string | null = "https://apps.apple.com/cz/app/z%C3%A1vody-aut/id6831540909?l=cs";
 
-/** The Android download page (static, not part of the SPA router). */
+/** Závody aut on Google Play (the Android app is there since 22. 12. 2026). */
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=cz.zavodyaut.app";
+
+/** The Android page (static, not part of the SPA router); the APK stays there for older installs. */
 export const ANDROID_PAGE = "/android";

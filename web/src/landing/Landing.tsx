@@ -3,7 +3,7 @@ import type { EventsResponse } from "../../../src/shared/types.ts";
 import { upcomingRaces } from "../../../src/shared/czech.ts";
 import { CALENDAR_PATH } from "../../../src/shared/routes.ts";
 import { AndroidBadge, AppStoreBadge } from "../AppBadges.tsx";
-import { ANDROID_RELEASE, IOS_APP_STORE_URL } from "../apps.ts";
+import { IOS_APP_STORE_URL } from "../apps.ts";
 import { DISCIPLINE_COLOR } from "../Badges.tsx";
 import { formatDate } from "../format.ts";
 import { DISCIPLINE_LABEL } from "../labels.ts";
@@ -238,7 +238,7 @@ export default function Landing() {
             <div className="glass flex flex-col rounded-2xl p-5">
               <span className="text-lg font-bold">Android</span>
               <span className="mt-1 mb-4 flex-1 text-sm text-muted">
-                {ANDROID_RELEASE ? `Aplikace ke stažení, verze ${ANDROID_RELEASE.version}, ${ANDROID_RELEASE.sizeLabel}.` : "Aplikace ke stažení."} Návod k instalaci najdeš u ní.
+                Aplikace na Google Play, zdarma.
               </span>
               <AndroidBadge />
             </div>
