@@ -17,6 +17,8 @@ import cz.zavodyaut.app.model.MapTone
 import cz.zavodyaut.app.model.PlainJson
 import cz.zavodyaut.app.model.RaceEvent
 import cz.zavodyaut.app.model.RegionsResponse
+import cz.zavodyaut.app.model.ReviewPrompt
+import cz.zavodyaut.app.model.ReviewState
 import cz.zavodyaut.app.model.nextRace
 import cz.zavodyaut.app.model.prunedFavorites
 import cz.zavodyaut.app.model.updateNotice
@@ -65,6 +67,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         private set
     /** A newer APK on our website (notice at the top), null = nothing to offer. */
     var update by mutableStateOf<AndroidRelease?>(null)
+        private set
+    /** Set when Google Play's rating dialog should show (MainActivity shows it, then calls reviewShown). */
+    var askForReview by mutableStateOf(false)
         private set
 
     init {
@@ -163,8 +168,25 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun isFavorite(id: String) = favorites.containsKey(id)
 
     fun toggleFavorite(e: RaceEvent) {
-        favorites = if (isFavorite(e.id)) favorites - e.id else favorites + (e.id to e.lastDay)
+        val adding = !isFavorite(e.id)
+        favorites = if (adding) favorites + (e.id to e.lastDay) else favorites - e.id
         save()
+        if (adding) countFavoriteForReview()
+    }
+
+    fun reviewShown() {
+        askForReview = false
+    }
+
+    private fun countFavoriteForReview() {
+        val state = ReviewState(store.getInt(REVIEW_ADDED_KEY, 0), store.getInt(REVIEW_ASKED_KEY, 0), store.getLong(REVIEW_LAST_KEY, 0))
+        val (next, ask) = ReviewPrompt.onFavoriteAdded(state, System.currentTimeMillis())
+        store.edit()
+            .putInt(REVIEW_ADDED_KEY, next.added)
+            .putInt(REVIEW_ASKED_KEY, next.asked)
+            .putLong(REVIEW_LAST_KEY, next.lastAskedAt)
+            .apply()
+        if (ask) askForReview = true
     }
 
     private fun save() {
@@ -175,5 +197,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         const val PREFS_KEY = "prefs-v1"
         const val DISMISSED_UPDATE_KEY = "dismissed-update"
+        const val REVIEW_ADDED_KEY = "review-favorites-added"
+        const val REVIEW_ASKED_KEY = "review-asked"
+        const val REVIEW_LAST_KEY = "review-last-asked-at"
     }
 }

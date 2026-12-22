@@ -16,8 +16,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // versionCode must grow with every release (APK from the web and later Google Play).
-        versionCode = 13
-        versionName = "1.2.1"
+        versionCode = 14
+        versionName = "1.3"
     }
 
     // Release signing: the key and its password are NOT in the repository.
@@ -82,5 +82,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.okhttp)
     implementation(libs.maplibre)
+    implementation(libs.play.review)
     testImplementation(libs.junit)
 }
