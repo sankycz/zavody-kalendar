@@ -303,8 +303,8 @@ export default {
 
     if (url.pathname.startsWith("/api/")) return handleApi(request, env.DB);
 
-    // The Android app's APK (download page web/public/android.html).
-    if (url.pathname.startsWith(DOWNLOAD_PREFIX)) return handleDownload(request, env.DOWNLOADS);
+    // Old APK links lead to the Android page (the app is on Google Play).
+    if (url.pathname.startsWith(DOWNLOAD_PREFIX)) return handleDownload(request);
 
     if (url.pathname === "/sitemap.xml" && request.method === "GET") return sitemap(request, env);
     if (url.pathname === "/" && request.method === "GET") return landingPage(request, env);
