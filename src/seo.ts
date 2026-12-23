@@ -4,6 +4,7 @@ import { eventMeta } from "./eventMeta.ts";
 import { IOS_APP_STORE_URL, PLAY_STORE_URL } from "../web/src/apps.ts";
 import { upcomingRaces } from "./shared/czech.ts";
 import { CALENDAR_PATH } from "./shared/routes.ts";
+import { HUBS_PATH, hubsOfRace } from "./hubs.ts";
 
 // For search engines: canonical address, structured data (schema.org) and the race's text right in the
 // HTML of its page (Seznam and others don't run the app; React replaces it when the app starts),
@@ -66,6 +67,13 @@ export function eventJsonLd(e: SeoEvent, pageUrl: string, origin: string): Recor
   };
 }
 
+/** "Další závody: Rally · Ústecký kraj" (overview pages of the race's discipline and region). */
+function hubLinks(e: SeoEvent): string {
+  const hubs = hubsOfRace(e);
+  if (!hubs.length) return "";
+  return `<p>Další závody: ${hubs.map((h) => `<a href="${HUBS_PATH}/${h.slug}">${esc(h.label)}</a>`).join(" · ")}</p>`;
+}
+
 /** Race page: canonical link, SportsEvent data and the race's text inside #root. */
 export function eventSeoHtml(html: string, e: SeoEvent, pageUrl: string, origin: string): string {
   const { description } = eventMeta(e);
@@ -75,6 +83,7 @@ export function eventSeoHtml(html: string, e: SeoEvent, pageUrl: string, origin:
     e.organizer ? `<p>Pořadatel: ${esc(e.organizer)}</p>` : "",
     e.description ? `<p>${esc(e.description)}</p>` : "",
     e.website_url ? `<p><a href="${esc(e.website_url)}" rel="nofollow">Web pořadatele</a></p>` : "",
+    hubLinks(e),
     `<p><a href="/">Kalendář závodů aut v ČR</a></p></main>`,
   ].join("");
   const head = `<link rel="canonical" href="${esc(pageUrl)}" />\n    ${jsonLd(eventJsonLd(e, pageUrl, origin))}`;
@@ -90,7 +99,7 @@ export function calendarSeoHtml(html: string, events: SeoListEvent[], origin: st
     `<main><h1>${SITE_NAME} – kalendář automobilových závodů</h1>` +
     `<p>Rally, závody do vrchu, autokros, slalom, okruhy a drift v Česku a okolí. Termíny, místa na mapě a odkazy na pořadatele.</p>` +
     (items ? `<h2>Nejbližší závody</h2><ul>${items}</ul>` : "") +
-    `</main>`;
+    `<p><a href="${HUBS_PATH}">Závody podle druhu a kraje</a></p></main>`;
   return inRoot(inHead(html, `<link rel="canonical" href="${origin}${CALENDAR_PATH}" />\n    ${jsonLd(website(origin))}`), body);
 }
 
@@ -106,6 +115,7 @@ export function landingSeoHtml(html: string, origin: string, upcoming: number): 
     (upcoming > 0 ? ` Teď v kalendáři: ${upcomingRaces(upcoming)}.` : "") +
     `</p><ul>` +
     `<li><a href="${CALENDAR_PATH}">Otevřít kalendář na webu</a></li>` +
+    `<li><a href="${HUBS_PATH}">Závody podle druhu a kraje</a>: rally, závody do vrchu, autokros, okruhy</li>` +
     `<li><a href="${PLAY_STORE_URL}">Aplikace pro Android na Google Play</a></li>` +
     `<li><a href="${IOS_APP_STORE_URL}">Aplikace pro iPhone, iPad a Mac v App Storu</a></li>` +
     `</ul><h2>Pro pořadatele</h2><p>Chybí tu váš závod nebo je špatně termín? <a href="https://jsvisuals.cz">Ozvěte se</a>.</p></main>`;
@@ -122,8 +132,10 @@ export function landingSeoHtml(html: string, origin: string, upcoming: number): 
   return inRoot(inHead(html, `<link rel="canonical" href="${origin}/" />\n    ${jsonLd(website(origin))}\n    ${jsonLd(app)}`), body);
 }
 
-export function sitemapXml(origin: string, events: { id: string; updated_at: string }[]): string {
+export function sitemapXml(origin: string, events: { id: string; updated_at: string }[], hubSlugs: string[] = []): string {
   const urls = [
+    ...(hubSlugs.length ? [`<url><loc>${origin}${HUBS_PATH}</loc><changefreq>weekly</changefreq></url>`] : []),
+    ...hubSlugs.map((slug) => `<url><loc>${origin}${HUBS_PATH}/${slug}</loc><changefreq>daily</changefreq></url>`),
     `<url><loc>${origin}/</loc><changefreq>weekly</changefreq></url>`,
     `<url><loc>${origin}${CALENDAR_PATH}</loc><changefreq>daily</changefreq></url>`,
     `<url><loc>${origin}/android</loc><changefreq>monthly</changefreq></url>`,

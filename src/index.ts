@@ -14,6 +14,7 @@ import { checkStages, DEFAULT_STAGE_LIMIT } from "./pipeline/stages.ts";
 import { mergeEvents } from "./pipeline/upsert.ts";
 import { canonicalUrl } from "./canonical.ts";
 import { eventPageHtml } from "./eventMeta.ts";
+import { HUBS_PATH, hubBySlug, hubIndexHtml, hubPageHtml, liveHubs, PAST_DAYS, type HubRace } from "./hubs.ts";
 import { calendarSeoHtml, eventSeoHtml, landingSeoHtml, sitemapXml, type SeoListEvent } from "./seo.ts";
 import { CALENDAR_PATH, legacyListRedirect } from "./shared/routes.ts";
 
@@ -169,10 +170,34 @@ function calendarPage(request: Request, env: Env): Promise<Response> {
   });
 }
 
+/** Races the overview pages (/zavody/…) are built from: upcoming and finished in the last PAST_DAYS. */
+async function hubSourceRaces(env: Env): Promise<HubRace[]> {
+  const { results } = await env.DB.prepare(
+    `SELECT id, name, date_from, date_to, discipline, location_name, region, country, status
+       FROM events WHERE COALESCE(date_to, date_from) >= date(?, ?)`,
+  )
+    .bind(todayInPrague(), `-${PAST_DAYS} days`)
+    .all<HubRace>();
+  return results;
+}
+
+/** /zavody and /zavody/<slug>: plain HTML pages (not the SPA); 404 for unknown or too thin ones. */
+async function hubPage(request: Request, env: Env, slug: string | null): Promise<Response> {
+  const origin = `https://${env.CANONICAL_HOST || new URL(request.url).host}`;
+  const live = liveHubs(await hubSourceRaces(env), todayInPrague());
+  const headers = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" };
+  if (slug === null) return new Response(hubIndexHtml(live, origin), { headers });
+  const hub = hubBySlug(slug);
+  const found = hub && live.find((h) => h.hub === hub);
+  if (!found) return Response.redirect(`${origin}${HUBS_PATH}`, 302);
+  return new Response(hubPageHtml(found.hub, found.races, live.map((h) => h.hub), origin), { headers });
+}
+
 async function sitemap(request: Request, env: Env): Promise<Response> {
   const { results } = await env.DB.prepare("SELECT id, updated_at FROM events ORDER BY date_from DESC").all<{ id: string; updated_at: string }>();
   const origin = `https://${env.CANONICAL_HOST || new URL(request.url).host}`;
-  return new Response(sitemapXml(origin, results), {
+  const hubSlugs = liveHubs(await hubSourceRaces(env), todayInPrague()).map((h) => h.hub.slug);
+  return new Response(sitemapXml(origin, results, hubSlugs), {
     headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" },
   });
 }
@@ -284,6 +309,9 @@ export default {
     if (url.pathname === "/sitemap.xml" && request.method === "GET") return sitemap(request, env);
     if (url.pathname === "/" && request.method === "GET") return landingPage(request, env);
     if (url.pathname === CALENDAR_PATH && request.method === "GET") return calendarPage(request, env);
+    // Overview pages by discipline and region (for search engines).
+    const hub = /^\/zavody(?:\/([a-z-]+))?\/?$/.exec(url.pathname);
+    if (hub && request.method === "GET") return hubPage(request, env, hub[1] ?? null);
 
     // A race page: the app with the race's name, date and place in the link preview.
     const page = /^\/zavod\/([0-9a-f]{32})(?:\/zive)?\/?$/.exec(url.pathname);
