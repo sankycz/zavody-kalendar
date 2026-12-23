@@ -63,7 +63,7 @@ Google zavádí povinné ověření vývojáře i pro APK mimo Google Play (celo
 
 ## Web a stahování
 
-Podepsané APK se stahuje z našeho webu. Všechno běží ve stejném Workeru jako web.
+**Od 23. 12. 2026 se APK z webu nestahuje.** Aplikace je na Google Play, stránka `/android` vede tam a `/download/zavody-aut.apk` na ni přesměrovává. Soubor v R2 zůstává. Popis stahování a nahrávání APK níže je historický.
 
 ### Stránka `/android`
 
