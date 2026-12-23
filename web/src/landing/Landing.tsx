@@ -258,7 +258,7 @@ export default function Landing() {
             <span className="mx-2">/</span>
             Designed by JS Visuals
             <span className="mx-2">/</span>
-            Robot Android je dílem Googlu (CC BY 3.0). Apple a App Store jsou ochranné známky Apple Inc.
+            Google Play a logo Google Play jsou ochranné známky Google LLC. Apple a App Store jsou ochranné známky Apple Inc.
           </p>
         </Section>
       </main>
